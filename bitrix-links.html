@@ -35,7 +35,6 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 article{padding:6px 16px 10px}
 h2{font-size:18px;letter-spacing:-.5px;margin:0;padding:15px 2px 17px;border-bottom:1px solid var(--line);justify-content:space-between}
-small{background:var(--bg);font-size:13px;border-radius:8px;color:var(--muted);padding:3px 8px}
 .row{min-height:65px;gap:2px}
 .row+.row{border-top:1px solid var(--line)}
 .row a{flex:1;align-self:stretch;font-weight:500;line-height:1.3;letter-spacing:-.2px;text-decoration:none;padding:9px 0;font-size:14px;overflow-wrap:anywhere;min-width:0}
@@ -114,8 +113,8 @@ dialog strong{font-size:20px}
 <path fill="#d79465" d="M235 204L416 132L464 142L553 106L640 148L736 115L794 122L921 66L1050 103V248H0Z"/>
 <path fill="#85968a" d="M145 218Q326 191 444 145L493 154L539 137L665 177L756 138L814 133L946 78L1050 112V248H145Z"/>
 <path fill="#507875" d="M180 248Q330 173 477 172T650 198L752 164L908 147L1050 64V248Z"/>
-<path fill="#ffe5b5" d="M395 192H756L720 248H341Z"/><path fill="#eead67" d="M620 198h111l-55 4zM564 211h86l-35 3zM660 218h38l-23 3z"/>
-<path fill="#2e595a" d="M0 248Q332 149 568 203L650 220L450 231L714 248ZM1050 99L701 205L848 220L1050 232Z"/>
+<path fill="#ffe5b5" d="M395 192H780V248H341Z"/><path fill="#eead67" d="M620 198h111l-55 4zM564 211h86l-35 3zM660 218h38l-23 3zM588 231h53l-36 2zM522 241h49l-28 2z"/>
+<path fill="#2e595a" d="M0 248Q332 149 568 203L650 220Q562 228 429 248ZM1050 99L701 205L848 220L1050 232Z"/>
 <use href="#pine" fill="#21494b" transform="translate(345 153) scale(0.25)"/>
 <use href="#pine" fill="#305957" transform="translate(357 140) scale(0.39)"/>
 <use href="#pine" fill="#386663" transform="translate(369 132) scale(0.49)"/>
@@ -147,7 +146,7 @@ dialog strong{font-size:20px}
 <use href="#pine" fill="#305957" transform="translate(1032 95) scale(0.80)"/>
 <use href="#pine" fill="#386663" transform="translate(1044 44) scale(1.28)"/>
 <use href="#pine" fill="#21494b" transform="translate(1056 5) scale(1.64)"/>
-<path fill="#183d40" d="M495 248Q702 227 760 208Q799 196 861 205Q926 182 1050 171V248Z"/>
+<path fill="#183d40" d="M570 248Q713 223 760 208Q799 196 861 205Q926 182 1050 171V248Z"/>
 <g fill="#203d41" transform="translate(764 61)">
 <path d="M-125 9q9-2 14 4q2-9 14-10q-11 4-13 15q-6-7-15-9M-175 24q9-2 13 3q2-6 10-7l-10 12zM-150 -6l8 2l8-5l-8 9Z"/>
 <path fill="#ed5d18" d="M78 141Q130 113 165 137Q180 148 193 135Q175 176 96 165L48 152Z"/>
@@ -331,7 +330,7 @@ function render(){
     const ids=items.map(item=>data.indexOf(item));
     ids.sort((a,b)=>priority(b)-priority(a)||a-b);
     const rows=ids.map(row).join('');
-    $('#links').insertAdjacentHTML('beforeend','<article><h2>'+title+'<small>'+ids.length+'</small></h2><div class="items">'+rows+'</div></article>');
+    $('#links').insertAdjacentHTML('beforeend','<article><h2>'+title+'</h2><div class="items">'+rows+'</div></article>');
   });
 }
 document.addEventListener('keydown',e=>{
