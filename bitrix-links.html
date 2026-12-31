@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitrix Links — Рабочие ссылки</title>
+<title>Bitrix Links</title>
 <style>
 *{box-sizing:border-box}
 body{--bg:#f6f7fa;--card:white;--ink:#172936;--muted:#697989;--line:#e6e9ef;--accent:#da5416;margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 system-ui,sans-serif}
 body.dark{color-scheme:dark;--bg:#111c25;--card:#1c2b37;--ink:#f2f6fa;--muted:#acc0cf;--line:#344655;--accent:#ffa165}
 main,header{width:min(1300px,93%);margin:auto}
-header,nav,button,summary,h2,label,.row,a{display:flex;align-items:center;gap:10px}
+header,nav,button,summary,h2,.row,a{display:flex;align-items:center;gap:10px}
 header{height:86px;position:relative;z-index:2}
 strong{font-size:24px;letter-spacing:-1px;margin-right:auto}
 strong span,button:hover,a:hover,summary:hover{color:var(--accent)}
-button,input{font:inherit;background:none;border:0;color:inherit}
+button{font:inherit;background:none;border:0;color:inherit}
 button,summary{font-weight:600;cursor:pointer;font-size:14px}
 button{justify-content:center;padding:0}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .box,article,details,dialog,#addresses,.empty{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 9px #16374904}
 .box{padding:0 14px;height:42px;border-radius:12px}
 #theme,.close{width:42px;padding:0}
-#addresses{position:absolute;top:69px;right:52px;padding:10px}
+#addresses{position:absolute;top:calc(100% + 6px);right:0;color:var(--ink);padding:10px}
 #addresses button{padding:10px;width:185px;justify-content:space-between}
-.hero{background:linear-gradient(#ffebcb,#fff4e3);position:relative;isolation:isolate;border-radius:24px;overflow:hidden;padding:49px 4%;color:#182d32}
+.hero{background:linear-gradient(#ffebcb,#fff4e3);position:relative;isolation:isolate;border-radius:24px;overflow:hidden;margin-top:16px;padding:16px 20px 34px 3.5%;color:#182d32}
 .scene{position:absolute;height:100%;width:auto;bottom:0;right:0;z-index:-1;stroke:none}
-h1{font-size:clamp(34px,3.55vw,52px);letter-spacing:-.05em;line-height:1.12;margin:0 0 25px}
-label{background:#fff;box-shadow:0 4px 14px #92532417;padding:0 17px;border-radius:15px;height:57px;width:min(510px,51%);color:#76818b}
-label:focus-within{outline:2px solid #ee833d}
-input{width:100%;min-width:0;outline:none;font-size:16px;color:#142830}
-kbd{border:1px solid #dee3e7;padding:2px 9px;border-radius:6px;background:#f8f9fa}
-nav{margin:24px 0 18px;gap:6px}
+.hero header{width:100%;height:40px}
+.hero strong{font-size:27px}
+.hero strong span{color:#c44815}
+.hero .box{height:38px;color:var(--ink)}
+.hero .box:hover{color:var(--accent)}
+.portal{margin-top:42px;width:min(310px,100%);min-height:64px;justify-content:space-between;padding:0 24px;border-radius:16px;background:#16393c;color:white;text-decoration:none;font-size:21px;font-weight:650;letter-spacing:-.4px;box-shadow:0 5px 12px #16393c22}
+.portal svg{width:26px;height:26px;color:#ffb36b}
+.portal:hover,.portal:focus-visible{background:#245657;color:white}
+nav{margin:18px 0 18px;gap:6px}
 nav button{padding:10px 16px;border-radius:12px;color:var(--muted)}
 nav button[aria-pressed=true]{background:var(--ink);color:var(--card)}
 output{margin-left:auto;color:var(--muted);font-size:14px}
@@ -60,19 +63,47 @@ dialog strong{font-size:20px}
 #doc a{display:inline;color:var(--accent)}
 #doc h1{display:none}
 [hidden]{display:none!important}
-@media(max-width:1150px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{right:-55px}.hero{padding-block:38px}}
-@media(max-width:760px){.hero{padding:25px 20px 125px}.scene{height:145px;right:-20px}label{width:100%;height:48px}h1{font-size:31px;margin-bottom:16px}kbd,output{display:none}header{height:72px;gap:7px}strong{font-size:20px}.box{font-size:13px;padding:0 10px}nav{margin:16px 0}nav button{padding:10px}#addresses{top:59px}.grid{gap:12px}}
-@media(max-width:620px){.grid{grid-template-columns:1fr}.row{min-height:57px}#ip svg{display:none}.scene{height:132px}.hero{padding:24px 16px 112px}h1{font-size:28px}label{padding:0 12px;gap:6px}strong{font-size:18px}}
+@media(max-width:1150px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .hero{margin-top:10px;padding:13px 15px 48px}
+  .hero header{gap:7px}
+  .hero strong{font-size:21px}
+  .hero .box{font-size:13px;padding:0 10px}
+  .scene{height:155px;right:-15px}
+  .portal{margin-top:29px;min-height:54px;width:min(245px,54%);font-size:18px;padding:0 16px}
+  output{display:none}
+  nav{margin:14px 0}
+  nav button{padding:10px}
+  .grid{gap:12px}
+}
+@media(max-width:620px){
+  .grid{grid-template-columns:1fr}
+  .row{min-height:57px}
+  #ip svg{display:none}
+  .scene{height:130px;right:-23px}
+  .hero strong{font-size:18px}
+  .portal{font-size:16px;padding:0 12px;gap:4px;width:min(210px,58%)}
+  .portal svg{width:20px}
+}
+@media(max-width:390px){
+  .hero{padding-inline:10px}
+  .hero header{gap:4px}
+  .hero strong{font-size:16px}
+  .hero .box{padding:0 7px;font-size:12px}
+  #theme{width:35px}
+  .portal{font-size:15px;padding:0 9px}
+  .scene{height:116px;right:-18px}
+}
 </style>
 </head>
 <body>
+<main>
+<section class="hero">
 <header>
 <svg viewBox="0 0 42 42" style="height:38px;width:36px;stroke:none" aria-hidden="true"><path fill="#fa7024" d="M1 2L15 10Q21 8 27 10L41 2L39 26L21 40L3 26Z"/><path fill="#ff9942" d="M1 2L19 19L21 40L3 26Z"/><path fill="white" d="M3 26Q13 23 21 34Q29 23 39 26L21 40Z"/><path fill="#23303a" d="M17 34H25L21 40Z M9 19L16 22L15 25L10 23Z M33 19L26 22L27 25L32 23Z"/></svg>
 <strong>Bitrix <span>Links</span></strong>
 <button class="box" id="ip" aria-expanded="false">IP-адреса</button><button class="box" id="theme"></button><div id="addresses" hidden></div>
 </header>
-<main>
-<section class="hero">
 <svg class="scene" viewBox="0 0 1050 248" aria-hidden="true">
 <defs><linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".54" stop-color="#fff"/></linearGradient><mask id="haze"><rect width="1050" height="248" fill="url(#fade)"/></mask>
 <path id="pine" d="M0 0L-10 33L-5 30L-17 55L-10 51L-23 80L-14 76L-30 107L-3 100V118H3V100L29 106L15 77L23 80L9 51L17 55L5 30L10 33Z"/>
@@ -128,8 +159,7 @@ dialog strong{font-size:20px}
 <path d="M30 9L47 22L32 30ZM79 4L77 31L65 18Z"/>
 <path fill="#fff1d2" d="M13 57Q45 57 57 48L52 57L73 56L48 79L23 68Z"/><path d="M12 56L22 56L17 63ZM34 44L45 42L39 48Z"/>
 </g></g></svg>
-<h1>Рабочие ссылки</h1>
-<label><input type="search" id="q" placeholder="Поиск по ссылкам" aria-label="Поиск по ссылкам"><kbd>/</kbd></label>
+<a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24">Войти в ритм<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 </section>
 <nav><button id="all">Все ссылки</button><button id="fav">Избранное</button><output></output></nav>
 <div class="grid" id="links"></div>
@@ -537,11 +567,11 @@ const keys='home play users office user mail bug ticket book search cap chat use
 const colors=['#1971df #e7f2ff','#8151ce #f1eaff','#008775 #dff7f0','#cf5717 #ffecdf','#c14272 #fbe4ef','#176da1 #e0f6ff'],palette='01234031253210401231';
 const groups=['Порталы','Поддержка','Команда и обучение','Инструменты','Дополнительные ссылки'];
 const names=['Наш портал','Основной демопортал','Демопортал HRM','Демопортал Векус','Демопортал Лили','Почта','Мантис','Тикеты','КМБ','ElasticSearch (Gradio)','Обучающие курсы','Отслеживаемые чаты','Ответственные по категориям','Диагностика пользователей','Диагностика сайтов','Документация разработчиков','Bitrix API Online','Статус доступности','Анализ HAR-файлов','Конвертер ROT-13','Шаблоны ответов','Google Translate','Статистика по тикетам'];
-const q=$('#q'),details=$('details'),dialog=$('dialog'),popup=$('#addresses'),ip=$('#ip'),theme=$('#theme'),all=$('#all'),fav=$('#fav');
+const details=$('details'),dialog=$('dialog'),popup=$('#addresses'),ip=$('#ip'),theme=$('#theme'),all=$('#all'),fav=$('#fav');
 function read(k,d){try{return JSON.parse(localStorage.getItem('bl.'+k))??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('bl.'+k,JSON.stringify(v))}catch{}}
 let stars=new Set(read('stars',[])),only=false;
-for(const [el,key] of [[$('label'),'search'],[ip,'ip'],[all,'grid'],[fav,'star']])el.insertAdjacentHTML('afterbegin',icon(key));
+for(const [el,key] of [[ip,'ip'],[all,'grid'],[fav,'star']])el.insertAdjacentHTML('afterbegin',icon(key));
 $('summary').insertAdjacentHTML('beforeend',icon('down'));
 function mode(d){
   document.body.classList.toggle('dark',d);
@@ -568,30 +598,26 @@ function row(i){
   return '<div class="row"><a href="'+url+'" data-id="'+i+'" target="_blank" rel="noopener noreferrer"><i style="--c:'+c+';--t:'+t+'">'+icon(keys[i])+'</i>'+name+'</a><button class="star" data-n="'+i+'" title="'+title+'" aria-label="'+title+' — '+name+'" aria-pressed="'+stars.has(i)+'">'+icon('star')+'</button></div>'
 }
 function render(){
-  let query=q.value.trim().toLowerCase(),filter=only||!!query,total=0;
+  let total=0;
   all.setAttribute('aria-pressed',!only);
   fav.setAttribute('aria-pressed',only);
   $('#links').innerHTML='';$('#extra').innerHTML='';details.hidden=true;
   groups.forEach((g,k)=>{
-    let ids=data.map((_,i)=>i).filter(i=>Math.min(4,Math.floor(i/5))===k&&(!only||stars.has(i))&&query.split(/\s+/).every(w=>[g,...data[i],names[i]].join(' ').toLowerCase().includes(w)));
+    let ids=data.map((_,i)=>i).filter(i=>Math.min(4,Math.floor(i/5))===k&&(!only||stars.has(i)));
     if(!ids.length)return;
     total+=ids.length;
     let rows=ids.map(row).join('');
-    if(k===4&&!filter){details.hidden=false;$('#extra').innerHTML=rows}
+    if(k===4&&!only){details.hidden=false;$('#extra').innerHTML=rows}
     else $('#links').insertAdjacentHTML('beforeend','<article><h2>'+g+'<small>'+ids.length+'</small></h2>'+rows+'</article>')
   });
-  $('output').textContent=filter?'Найдено: '+total:'Всего ссылок: '+total;
+  $('output').textContent=only?'В избранном: '+total:'Всего ссылок: '+total;
   $('.empty').hidden=!!total;
-  $('.empty').textContent=query?'Ничего не найдено. Попробуйте другое название или адрес.':'Здесь появятся ссылки, которые вы отметите звёздочкой.'
+  $('.empty').textContent='Здесь появятся ссылки, которые вы отметите звёздочкой.'
 }
-q.oninput=render;
 all.onclick=()=>{only=false;render()};
 fav.onclick=()=>{only=true;render()};
 document.addEventListener('keydown',e=>{
-  if(dialog.open)return;
-  if(e.key==='Escape'){show(false);q.value='';render()}
-  if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}
-  if(e.key==='Enter'&&document.activeElement===q&&q.value.trim())$('.row a')?.click()
+  if(e.key==='Escape')show(false);
 });
 document.addEventListener('click',e=>{
   let b=e.target.closest('.star');
