@@ -45,7 +45,18 @@ i{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius
 .pin svg{width:17px;transform:rotate(35deg)}
 .pin:hover,.pin[aria-pressed=true]{color:var(--accent)}
 .pin[aria-pressed=true] svg{fill:currentColor}
-#links{margin:18px 0 40px;align-items:start}
+#links{margin:18px 0;align-items:start}
+.web-search{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;margin:0 0 32px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--muted)}
+.web-search:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.web-search input{flex:1;min-width:0;height:44px;background:transparent;color:var(--ink);font:inherit;font-size:16px;border:0;outline:none;padding:0}
+.web-search input::placeholder{color:var(--muted);opacity:1}
+.web-search button{height:44px;padding:0 28px;border-radius:12px;background:#ffcc00;color:#19232c;font-size:15px}
+.web-search button:hover{background:#ffdb4d;color:#19232c}
+@media(max-width:480px){
+  .web-search{padding-left:12px;gap:6px}
+  .web-search button{padding:0 14px}
+  .web-search svg{display:none}
+}
 dialog{color:inherit;width:min(820px,94%);padding:0}
 dialog::backdrop{background:#0b243979}
 dialog header{position:sticky;top:0;background:var(--card);height:auto;padding:16px 0}
@@ -152,6 +163,11 @@ dialog strong{font-size:20px}
 <a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24">Let’s work!<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 </section>
 <div class="grid" id="links"></div>
+<form class="web-search" role="search" aria-label="Поиск в Яндексе" action="https://yandex.ru/search/" method="get" target="_blank" rel="noopener noreferrer" accept-charset="UTF-8">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>
+  <input type="search" name="text" placeholder="Поиск в Яндексе" aria-label="Поиск в Яндексе" enterkeyhint="search" required pattern=".*\S.*" title="Введите поисковый запрос">
+  <button type="submit">Найти</button>
+</form>
 </main>
 <dialog><header><strong></strong><button class="box close" aria-label="Закрыть">×</button></header><div id="doc"></div></dialog>
 <template id="courses">
