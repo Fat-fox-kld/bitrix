@@ -17,7 +17,7 @@ button{font:inherit;background:none;border:0;color:inherit}
 button,summary{font-weight:600;cursor:pointer;font-size:14px}
 button{justify-content:center;padding:0}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.box,article,details,dialog,#addresses,#pinned .row{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 9px #16374904}
+.box,article,details,dialog,#addresses{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 9px #16374904}
 .box{padding:0 14px;height:42px;border-radius:12px}
 #theme,.close{width:42px;padding:0}
 #addresses{position:absolute;top:calc(100% + 6px);right:0;color:var(--ink);padding:10px}
@@ -45,11 +45,7 @@ i{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius
 .pin svg{width:17px;transform:rotate(35deg)}
 .pin:hover,.pin[aria-pressed=true]{color:var(--accent)}
 .pin[aria-pressed=true] svg{fill:currentColor}
-#links,#pinned{margin-top:18px}
-#pinned{display:flex;flex-wrap:wrap;gap:10px}
-#pinned .row{padding:0 8px 0 10px;gap:10px;min-height:48px;max-width:100%;border-radius:14px}
-#pinned .row a{padding:5px 0}
-#pinned i{width:30px;height:30px;border-radius:9px}
+#links{margin-top:18px}
 details{margin:18px 0 40px;padding:0 20px}
 summary{min-height:60px}
 summary::-webkit-details-marker{display:none}
@@ -161,7 +157,6 @@ dialog strong{font-size:20px}
 </g></g></svg>
 <a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24">Let’s work!<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 </section>
-<section id="pinned" aria-label="Закреплённые ссылки" hidden></section>
 <div class="grid" id="links"></div>
 <details><summary>Дополнительные ссылки <small>8</small></summary><div class="grid" id="extra"></div></details>
 </main>
@@ -565,7 +560,7 @@ const keys='home play users office user mail bug ticket book search cap chat use
 const colors=['#1971df #e7f2ff','#8151ce #f1eaff','#008775 #dff7f0','#cf5717 #ffecdf','#c14272 #fbe4ef','#176da1 #e0f6ff'],palette='01234031253210401231';
 const groups=['Порталы','Поддержка','Команда и обучение','Инструменты','Дополнительные ссылки'];
 const names=['Наш портал','Основной демопортал','Демопортал HRM','Демопортал Векус','Демопортал Лили','Почта','Мантис','Тикеты','КМБ','ElasticSearch (Gradio)','Обучающие курсы','Отслеживаемые чаты','Ответственные по категориям','Диагностика пользователей','Диагностика сайтов','Документация разработчиков','Bitrix API Online','Статус доступности','Анализ HAR-файлов','Конвертер ROT-13','Шаблоны ответов','Google Translate','Статистика по тикетам'];
-const details=$('details'),dialog=$('dialog'),popup=$('#addresses'),ip=$('#ip'),theme=$('#theme'),pinned=$('#pinned');
+const dialog=$('dialog'),popup=$('#addresses'),ip=$('#ip'),theme=$('#theme');
 function read(k,d){try{return JSON.parse(localStorage.getItem('bl.'+k))??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('bl.'+k,JSON.stringify(v))}catch{}}
 const savedPins=read('pins',[]);
@@ -593,23 +588,20 @@ for(const addr of ['92.50.195.50','83.219.151.30']){
 }
 function row(i){
   let [old,url]=data[i],name=names[i]||old,[c,t]=colors[palette[i]??i%6].split(' ');
-  const title=pins.has(url)?'Открепить':'Закрепить наверху';
+  const title=pins.has(url)?'Открепить':'Закрепить в начале списка';
   return '<div class="row"><a href="'+url+'" data-id="'+i+'" target="_blank" rel="noopener noreferrer"><i style="--c:'+c+';--t:'+t+'">'+icon(keys[i])+'</i>'+name+'</a><button class="pin" data-n="'+i+'" title="'+title+'" aria-label="'+title+' — '+name+'" aria-pressed="'+pins.has(url)+'">'+icon('pin')+'</button></div>'
 }
-function renderPins(){
-  const ids=[...pins].map(url=>data.findIndex(item=>item[1]===url)).filter(i=>i>=0);
-  pinned.hidden=ids.length===0;
-  pinned.innerHTML=ids.map(row).join('');
-}
 function render(){
+  const rank=new Map([...pins].map((url,index)=>[url,index]));
+  const priority=i=>rank.get(data[i][1])??-1;
   $('#links').innerHTML='';
   groups.forEach((g,k)=>{
     const ids=data.map((_,i)=>i).filter(i=>Math.min(4,Math.floor(i/5))===k);
+    ids.sort((a,b)=>priority(b)-priority(a)||a-b);
     const rows=ids.map(row).join('');
     if(k===4)$('#extra').innerHTML=rows;
     else $('#links').insertAdjacentHTML('beforeend','<article><h2>'+g+'<small>'+ids.length+'</small></h2>'+rows+'</article>');
   });
-  renderPins();
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')show(false);
@@ -618,15 +610,11 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('.pin');
   if(b){
     const i=Number(b.dataset.n),url=data[i][1];
-    const fromTop=pinned.contains(b),index=fromTop?[...pinned.querySelectorAll('.pin')].indexOf(b):-1;
     if(pins.has(url))pins.delete(url);
     else pins.add(url);
     save('pins',[...pins]);
     render();
-    const remaining=pinned.querySelectorAll('.pin');
-    const next=fromTop?remaining[Math.min(index,remaining.length-1)]:null;
-    const source=$(i>=20?'#extra .pin[data-n="'+i+'"]':'#links .pin[data-n="'+i+'"]');
-    (next || (i>=20&&!details.open?$('summary'):source))?.focus({preventScroll:true});
+    $('.pin[data-n="'+i+'"]')?.focus({preventScroll:true});
     return;
   }
   let a=e.target.closest('a[data-id]');
