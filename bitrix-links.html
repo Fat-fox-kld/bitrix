@@ -46,22 +46,6 @@ i{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius
 .pin:hover,.pin[aria-pressed=true]{color:var(--accent)}
 .pin[aria-pressed=true] svg{fill:currentColor}
 #links{margin:18px 0 40px;align-items:start}
-.wide{grid-column:1/-1}
-@media(min-width:1360px){
-  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-  .wide{grid-column:auto}
-  article{padding-inline:12px}
-  article h2{font-size:17px;gap:4px}
-  .row a{gap:8px}
-}
-@media(min-width:1151px) and (max-width:1359.98px){
-  .wide .items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-  .wide .row+.row{border:0}
-}
-@media(min-width:621px) and (max-width:1150px){
-  .wide .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
-  .wide .row:nth-child(2){border:0}
-}
 dialog{color:inherit;width:min(820px,94%);padding:0}
 dialog::backdrop{background:#0b243979}
 dialog header{position:sticky;top:0;background:var(--card);height:auto;padding:16px 0}
@@ -239,24 +223,23 @@ const groups=[
     ["HRM portal (demo)","https://bitrix-hrm.dev.wehive.digital/","users",2],
     ["SUP portal (demo)","https://lilja.bitrix24.ru/","user",4]
   ]},
-  {title:"Инструменты", items:[
-    ["Почта","https://mail.office.bitrix.ru/owa/","mail",0],
-    ["Статус доступности","https://status.bitrix24.ru/","pulse",2]
-  ]},
   {title:"Поддержка", items:[
     ["Мантис","http://jabber.bx/","bug",3],
     ["Тикеты","https://dev.1c-bitrix.ru/bitrix/admin/bx_ticket_list.php","ticket",1],
-    ["КМБ","http://kmb.support.bx/","book",2],
     ["Ответственные по категориям","https://bitrix24.team/desktop_app/iframe/category/","users",1],
     ["Диагностика пользователей","https://c.bitrix24.com/bitrix/admin/bx_user_check.php?lang=ru","user",0],
-    ["Диагностика сайтов","https://c.bitrix24.com/bitrix/admin/controller_member_admin.php?lang=ru","web",4]
+    ["Диагностика сайтов","https://c.bitrix24.com/bitrix/admin/controller_member_admin.php?lang=ru","web",4],
+    ["Статус доступности","https://status.bitrix24.ru/","pulse",2]
   ]},
   {title:"Знания", items:[
     ["Обучающие курсы","learning.html","cap",3],
-    ["Документация разработчиков","http://docs.bx/R&D/bitrix_dev/modules/general/structure","book",0],
-    ["Bitrix API Online","https://bxapi.ru/","code",1]
+    ["База знаний Битрикс","http://docs.bx/knowledge_base/index","book",0],
+    ["База знаний Битрикс (2.0)","https://bitrix24.team/note/","book",1],
+    ["Bitrix API Online","https://bxapi.ru/","code",1],
+    ["КМБ","http://kmb.support.bx/","book",2]
   ]},
-  {title:"AI-сервисы", wide:true, items:[
+  {title:"AI и почта", items:[
+    ["Почта","https://mail.office.bitrix.ru/owa/","mail",0],
     ["VibeCode","https://vibecode.bitrix24.tech/","code",1],
     ["DeepSeek","https://chat.deepseek.com/","chat",0],
     ["ChatGPT","https://chatgpt.com/","spark",2],
@@ -327,11 +310,11 @@ function render(){
   const rank=new Map([...pins].map((url,index)=>[url,index]));
   const priority=i=>rank.get(data[i][1])??-1;
   $('#links').innerHTML='';
-  groups.forEach(({title,items,wide})=>{
+  groups.forEach(({title,items})=>{
     const ids=items.map(item=>data.indexOf(item));
     ids.sort((a,b)=>priority(b)-priority(a)||a-b);
     const rows=ids.map(row).join('');
-    $('#links').insertAdjacentHTML('beforeend','<article'+(wide?' class="wide"':'')+'><h2>'+title+'<small>'+ids.length+'</small></h2><div class="items">'+rows+'</div></article>');
+    $('#links').insertAdjacentHTML('beforeend','<article><h2>'+title+'<small>'+ids.length+'</small></h2><div class="items">'+rows+'</div></article>');
   });
 }
 document.addEventListener('keydown',e=>{
