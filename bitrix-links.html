@@ -9,7 +9,7 @@
 body{--bg:#f6f7fa;--card:white;--ink:#172936;--muted:#697989;--line:#e6e9ef;--accent:#da5416;margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 system-ui,sans-serif}
 body.dark{color-scheme:dark;--bg:#111c25;--card:#1c2b37;--ink:#f2f6fa;--muted:#acc0cf;--line:#344655;--accent:#ffa165}
 main,header{width:min(1300px,93%);margin:auto}
-header,nav,button,summary,h2,.row,a{display:flex;align-items:center;gap:10px}
+header,button,summary,h2,.row,a{display:flex;align-items:center;gap:10px}
 header{height:86px;position:relative;z-index:2}
 strong{font-size:24px;letter-spacing:-1px;margin-right:auto}
 strong span,button:hover,a:hover,summary:hover{color:var(--accent)}
@@ -17,7 +17,7 @@ button{font:inherit;background:none;border:0;color:inherit}
 button,summary{font-weight:600;cursor:pointer;font-size:14px}
 button{justify-content:center;padding:0}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.box,article,details,dialog,#addresses,.empty{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 9px #16374904}
+.box,article,details,dialog,#addresses,#pinned .row{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 9px #16374904}
 .box{padding:0 14px;height:42px;border-radius:12px}
 #theme,.close{width:42px;padding:0}
 #addresses{position:absolute;top:calc(100% + 6px);right:0;color:var(--ink);padding:10px}
@@ -29,13 +29,9 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .hero strong span{color:#c44815}
 .hero .box{height:38px;color:var(--ink)}
 .hero .box:hover{color:var(--accent)}
-.portal{margin-top:42px;width:min(310px,100%);min-height:64px;justify-content:space-between;padding:0 24px;border-radius:16px;background:#16393c;color:white;text-decoration:none;font-size:21px;font-weight:650;letter-spacing:-.4px;box-shadow:0 5px 12px #16393c22}
+.portal{margin-top:77px;width:min(310px,100%);min-height:64px;justify-content:space-between;padding:0 24px;border-radius:16px;background:#16393c;color:white;text-decoration:none;font-size:21px;font-weight:650;letter-spacing:-.4px;box-shadow:0 5px 12px #16393c22}
 .portal svg{width:26px;height:26px;color:#ffb36b}
 .portal:hover,.portal:focus-visible{background:#245657;color:white}
-nav{margin:18px 0 18px;gap:6px}
-nav button{padding:10px 16px;border-radius:12px;color:var(--muted)}
-nav button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-output{margin-left:auto;color:var(--muted);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 article{padding:6px 16px 10px}
 h2{font-size:18px;letter-spacing:-.5px;margin:0;padding:15px 2px 17px;border-bottom:1px solid var(--line);justify-content:space-between}
@@ -45,16 +41,21 @@ small{background:var(--bg);font-size:13px;border-radius:8px;color:var(--muted);p
 .row a{flex:1;align-self:stretch;font-weight:500;line-height:1.3;letter-spacing:-.2px;text-decoration:none;padding:9px 0;font-size:14px;overflow-wrap:anywhere;min-width:0}
 a{color:inherit}
 i{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;background:var(--t);color:var(--c)}
-.star{color:#a7b0bb;width:28px;height:42px;flex:none}
-.star svg{width:17px}
-.star:hover,.star[aria-pressed=true] svg{color:#ed941e;fill:#ffb43d}
+.pin{color:#8796a5;width:30px;height:42px;flex:none}
+.pin svg{width:17px;transform:rotate(35deg)}
+.pin:hover,.pin[aria-pressed=true]{color:var(--accent)}
+.pin[aria-pressed=true] svg{fill:currentColor}
+#links,#pinned{margin-top:18px}
+#pinned{display:flex;flex-wrap:wrap;gap:10px}
+#pinned .row{padding:0 8px 0 10px;gap:10px;min-height:48px;max-width:100%;border-radius:14px}
+#pinned .row a{padding:5px 0}
+#pinned i{width:30px;height:30px;border-radius:9px}
 details{margin:18px 0 40px;padding:0 20px}
 summary{min-height:60px}
 summary::-webkit-details-marker{display:none}
 summary svg{margin-left:auto}
 details[open] summary svg{transform:rotate(180deg)}
 details .grid{padding-bottom:14px;gap:0 32px}
-.empty{padding:40px;text-align:center}
 dialog{color:inherit;width:min(820px,94%);padding:0}
 dialog::backdrop{background:#0b243979}
 dialog header{position:sticky;top:0;background:var(--card);height:auto;padding:16px 0}
@@ -72,10 +73,7 @@ dialog strong{font-size:20px}
   .hero strong{font-size:21px}
   .hero .box{font-size:13px;padding:0 10px}
   .scene{height:200px;right:-30px}
-  .portal{margin-top:29px;min-height:54px;width:min(245px,54%);font-size:18px;padding:0 16px}
-  output{display:none}
-  nav{margin:14px 0}
-  nav button{padding:10px}
+  .portal{margin-top:85px;min-height:54px;width:min(245px,54%);font-size:18px;padding:0 16px}
   .grid{gap:12px}
 }
 @media(max-width:620px){
@@ -84,17 +82,17 @@ dialog strong{font-size:20px}
   #ip svg{display:none}
   .scene{height:180px;right:-36px}
   .hero strong{font-size:18px}
-  .portal{font-size:16px;padding:0 12px;gap:4px;width:min(210px,58%)}
+  .portal{font-size:16px;padding:0 12px;gap:4px;width:min(210px,calc(100% - 155px))}
   .portal svg{width:20px}
 }
 @media(max-width:390px){
   .hero{padding-inline:10px}
-  .scene{height:168px;right:-36px}
+  .scene{height:168px;right:-51px}
   .hero header{gap:4px}
   .hero strong{font-size:16px}
   .hero .box{padding:0 7px;font-size:12px}
   #theme{width:35px}
-  .portal{font-size:15px;padding:0 9px}
+  .portal{width:calc(100% - 133px);font-size:15px;padding:0 9px}
 }
 </style>
 </head>
@@ -161,12 +159,11 @@ dialog strong{font-size:20px}
 <path d="M30 9L47 22L32 30ZM79 4L77 31L65 18Z"/>
 <path fill="#fff1d2" d="M13 57Q45 57 57 48L52 57L73 56L48 79L23 68Z"/><path d="M12 56L22 56L17 63ZM34 44L45 42L39 48Z"/>
 </g></g></svg>
-<a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24">Войти в ритм<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
+<a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24">Let’s work!<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 </section>
-<nav><button id="all">Все ссылки</button><button id="fav">Избранное</button><output></output></nav>
+<section id="pinned" aria-label="Закреплённые ссылки" hidden></section>
 <div class="grid" id="links"></div>
 <details><summary>Дополнительные ссылки <small>8</small></summary><div class="grid" id="extra"></div></details>
-<div class="empty" hidden></div>
 </main>
 <dialog><header><strong></strong><button class="box close" aria-label="Закрыть">×</button></header><div id="doc"></div></dialog>
 <template id="doc10">
@@ -541,8 +538,7 @@ const data=[
 ];
 const $=s=>document.querySelector(s);
 const paths={
-star:'M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z',
-grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+pin:'M6 3H18V5L16 6V12L20 15V16H4V15L8 12V6L6 5ZM12 16V22',
 moon:'M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z',
 sun:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1V3M1 12H3M12 21V23M21 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',
 search:'M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M15 15L21 21',
@@ -569,11 +565,12 @@ const keys='home play users office user mail bug ticket book search cap chat use
 const colors=['#1971df #e7f2ff','#8151ce #f1eaff','#008775 #dff7f0','#cf5717 #ffecdf','#c14272 #fbe4ef','#176da1 #e0f6ff'],palette='01234031253210401231';
 const groups=['Порталы','Поддержка','Команда и обучение','Инструменты','Дополнительные ссылки'];
 const names=['Наш портал','Основной демопортал','Демопортал HRM','Демопортал Векус','Демопортал Лили','Почта','Мантис','Тикеты','КМБ','ElasticSearch (Gradio)','Обучающие курсы','Отслеживаемые чаты','Ответственные по категориям','Диагностика пользователей','Диагностика сайтов','Документация разработчиков','Bitrix API Online','Статус доступности','Анализ HAR-файлов','Конвертер ROT-13','Шаблоны ответов','Google Translate','Статистика по тикетам'];
-const details=$('details'),dialog=$('dialog'),popup=$('#addresses'),ip=$('#ip'),theme=$('#theme'),all=$('#all'),fav=$('#fav');
+const details=$('details'),dialog=$('dialog'),popup=$('#addresses'),ip=$('#ip'),theme=$('#theme'),pinned=$('#pinned');
 function read(k,d){try{return JSON.parse(localStorage.getItem('bl.'+k))??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('bl.'+k,JSON.stringify(v))}catch{}}
-let stars=new Set(read('stars',[])),only=false;
-for(const [el,key] of [[ip,'ip'],[all,'grid'],[fav,'star']])el.insertAdjacentHTML('afterbegin',icon(key));
+const savedPins=read('pins',[]);
+const pins=new Set(Array.isArray(savedPins)?savedPins:[]);
+ip.insertAdjacentHTML('afterbegin',icon('ip'));
 $('summary').insertAdjacentHTML('beforeend',icon('down'));
 function mode(d){
   document.body.classList.toggle('dark',d);
@@ -596,38 +593,41 @@ for(const addr of ['92.50.195.50','83.219.151.30']){
 }
 function row(i){
   let [old,url]=data[i],name=names[i]||old,[c,t]=colors[palette[i]??i%6].split(' ');
-  let title=stars.has(i)?'Убрать из избранного':'Добавить в избранное';
-  return '<div class="row"><a href="'+url+'" data-id="'+i+'" target="_blank" rel="noopener noreferrer"><i style="--c:'+c+';--t:'+t+'">'+icon(keys[i])+'</i>'+name+'</a><button class="star" data-n="'+i+'" title="'+title+'" aria-label="'+title+' — '+name+'" aria-pressed="'+stars.has(i)+'">'+icon('star')+'</button></div>'
+  const title=pins.has(url)?'Открепить':'Закрепить наверху';
+  return '<div class="row"><a href="'+url+'" data-id="'+i+'" target="_blank" rel="noopener noreferrer"><i style="--c:'+c+';--t:'+t+'">'+icon(keys[i])+'</i>'+name+'</a><button class="pin" data-n="'+i+'" title="'+title+'" aria-label="'+title+' — '+name+'" aria-pressed="'+pins.has(url)+'">'+icon('pin')+'</button></div>'
+}
+function renderPins(){
+  const ids=[...pins].map(url=>data.findIndex(item=>item[1]===url)).filter(i=>i>=0);
+  pinned.hidden=ids.length===0;
+  pinned.innerHTML=ids.map(row).join('');
 }
 function render(){
-  let total=0;
-  all.setAttribute('aria-pressed',!only);
-  fav.setAttribute('aria-pressed',only);
-  $('#links').innerHTML='';$('#extra').innerHTML='';details.hidden=true;
+  $('#links').innerHTML='';
   groups.forEach((g,k)=>{
-    let ids=data.map((_,i)=>i).filter(i=>Math.min(4,Math.floor(i/5))===k&&(!only||stars.has(i)));
-    if(!ids.length)return;
-    total+=ids.length;
-    let rows=ids.map(row).join('');
-    if(k===4&&!only){details.hidden=false;$('#extra').innerHTML=rows}
-    else $('#links').insertAdjacentHTML('beforeend','<article><h2>'+g+'<small>'+ids.length+'</small></h2>'+rows+'</article>')
+    const ids=data.map((_,i)=>i).filter(i=>Math.min(4,Math.floor(i/5))===k);
+    const rows=ids.map(row).join('');
+    if(k===4)$('#extra').innerHTML=rows;
+    else $('#links').insertAdjacentHTML('beforeend','<article><h2>'+g+'<small>'+ids.length+'</small></h2>'+rows+'</article>');
   });
-  $('output').textContent=only?'В избранном: '+total:'Всего ссылок: '+total;
-  $('.empty').hidden=!!total;
-  $('.empty').textContent='Здесь появятся ссылки, которые вы отметите звёздочкой.'
+  renderPins();
 }
-all.onclick=()=>{only=false;render()};
-fav.onclick=()=>{only=true;render()};
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')show(false);
 });
 document.addEventListener('click',e=>{
-  let b=e.target.closest('.star');
+  const b=e.target.closest('.pin');
   if(b){
-    let i=+b.dataset.n;
-    stars.has(i)?stars.delete(i):stars.add(i);
-    save('stars',[...stars]);render();
-    $('.star[data-n="'+i+'"]')?.focus({preventScroll:true})
+    const i=Number(b.dataset.n),url=data[i][1];
+    const fromTop=pinned.contains(b),index=fromTop?[...pinned.querySelectorAll('.pin')].indexOf(b):-1;
+    if(pins.has(url))pins.delete(url);
+    else pins.add(url);
+    save('pins',[...pins]);
+    render();
+    const remaining=pinned.querySelectorAll('.pin');
+    const next=fromTop?remaining[Math.min(index,remaining.length-1)]:null;
+    const source=$(i>=20?'#extra .pin[data-n="'+i+'"]':'#links .pin[data-n="'+i+'"]');
+    (next || (i>=20&&!details.open?$('summary'):source))?.focus({preventScroll:true});
+    return;
   }
   let a=e.target.closest('a[data-id]');
   if(!a)return;
