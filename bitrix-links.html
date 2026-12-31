@@ -9,15 +9,15 @@
 body{--bg:#f6f7fa;--card:white;--ink:#172936;--muted:#697989;--line:#e6e9ef;--accent:#da5416;margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 system-ui,sans-serif}
 body.dark{color-scheme:dark;--bg:#111c25;--card:#1c2b37;--ink:#f2f6fa;--muted:#acc0cf;--line:#344655;--accent:#ffa165}
 main,header{width:min(1300px,93%);margin:auto}
-header,button,summary,h2,.row,a{display:flex;align-items:center;gap:10px}
+header,button,h2,.row,a{display:flex;align-items:center;gap:10px}
 header{height:86px;position:relative;z-index:2}
 strong{font-size:24px;letter-spacing:-1px;margin-right:auto}
-strong span,button:hover,a:hover,summary:hover{color:var(--accent)}
+strong span,button:hover,a:hover{color:var(--accent)}
 button{font:inherit;background:none;border:0;color:inherit}
-button,summary{font-weight:600;cursor:pointer;font-size:14px}
+button{font-weight:600;cursor:pointer;font-size:14px}
 button{justify-content:center;padding:0}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.box,article,details,dialog,#addresses{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 9px #16374904}
+.box,article,dialog,#addresses{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 9px #16374904}
 .box{padding:0 14px;height:42px;border-radius:12px}
 #theme,.close{width:42px;padding:0}
 #addresses{position:absolute;top:calc(100% + 6px);right:0;color:var(--ink);padding:10px}
@@ -45,13 +45,23 @@ i{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius
 .pin svg{width:17px;transform:rotate(35deg)}
 .pin:hover,.pin[aria-pressed=true]{color:var(--accent)}
 .pin[aria-pressed=true] svg{fill:currentColor}
-#links{margin-top:18px}
-details{margin:18px 0 40px;padding:0 20px}
-summary{min-height:60px}
-summary::-webkit-details-marker{display:none}
-summary svg{margin-left:auto}
-details[open] summary svg{transform:rotate(180deg)}
-details .grid{padding-bottom:14px;gap:0 32px}
+#links{margin:18px 0 40px;align-items:start}
+.wide{grid-column:1/-1}
+@media(min-width:1360px){
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .wide{grid-column:auto}
+  article{padding-inline:12px}
+  article h2{font-size:17px;gap:4px}
+  .row a{gap:8px}
+}
+@media(min-width:1151px) and (max-width:1359.98px){
+  .wide .items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+  .wide .row+.row{border:0}
+}
+@media(min-width:621px) and (max-width:1150px){
+  .wide .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .wide .row:nth-child(2){border:0}
+}
 dialog{color:inherit;width:min(820px,94%);padding:0}
 dialog::backdrop{background:#0b243979}
 dialog header{position:sticky;top:0;background:var(--card);height:auto;padding:16px 0}
@@ -158,10 +168,9 @@ dialog strong{font-size:20px}
 <a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24">Let’s work!<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 </section>
 <div class="grid" id="links"></div>
-<details><summary>Дополнительные ссылки <small>8</small></summary><div class="grid" id="extra"></div></details>
 </main>
 <dialog><header><strong></strong><button class="box close" aria-label="Закрыть">×</button></header><div id="doc"></div></dialog>
-<template id="doc10">
+<template id="courses">
 
     <h1>Подборка учебных материалов</h1>
     <div class="sketch">
@@ -220,325 +229,49 @@ dialog strong{font-size:20px}
       <p>Постоянно теряется авторизация при переходе с сайта на сайт - когда убрал все доменные имена в настройках s1 - авторизация наладилась.</p>
     </div>
   </template>
-<template id="doc20">
-
-    <h1>Наброски на разнообразные темы</h1>
-    <div class="sketch">
-      <h2>Передача диалога на второй уровень:</h2>
-      <p>Ваш вопрос требует более детального изучения, передаю его старшему инженеру. Потребуется еще немного подождать.</p>
-      <p>Вижу, что вопрос достаточно сложный, потребуется подключить старшего инженера. Пожалуйста, ожидайте.</p>
-      <p>Проблема оказалась глубже, чем я изначально предполагал, подключу старшего инженера. Пожалуйста, ожидайте.</p>
-      <p>Я изучил Ваш вопрос, как вижу, он требует подключения старшего инженера, прошу Вас подождать ещё какое-то время, пока мой коллега сможет Вам ответить.</p>
-      <p>Ваш вопрос оказался достаточно сложным, потребуется подключить старшего инженера для проведения глубокой диагностики. Поэтому на решение потребуется намного больше времени. Прошу Вас подождать, мы обязательно Вам поможем.</p>
-      <p>1. Проверены установленные обновлений (влияющие на проблему): Да.<br>
-      2. Проверено отсутствие ошибок в проверке системы во всех вкладках (влияющие на проблему): Да.<br>
-      3. Проверено отсутствие кастомизированного функционала и отсутствие его влияния на проблему: Да.<br>
-      4. Совершен поиск похожих, поиск по тикетам, поиск по мантису: Да.</p>
-      <h3><mark>Передача с облака на первый уровень:</mark></h3>
-      <p>Ваш вопрос требует более детального изучения, потребуется подключить инженера технической поддержки. Передаю ему Ваш диалог. Он сможет детально его разобрать, при необходимости уточнить все детали именно для Вашего портала.
-      Он сможет ответить в рабочее время отдела: 10.00 - 19.00 МСК, с понедельника по пятницу. Пожалуйста, ожидайте, ответ поступит в данном чате.
-      Время ответа инженера может составлять от нескольких часов до 2-х дней. Благодарю за понимание!</p>
-      <p>I am passing this question to another specialist. Please wait a little more.</p>
-      <p>Your issue requires a more detailed debugging. I am passing it to senior engineer.<br>
-      However, at this moment our technical support channel queue is very busy with waiting period of several days, the reply could take time from several hours to two days. Thank you for understanding.</p>
-    </div>
-    <div class="sketch">
-      <h2>Выделение вопроса в новый диалог или тикет:</h2>
-      <p>Новый вопрос будет рассматриваться отдельно, я подключу коллег. Пожалуйста, ожидайте ответ</p>
-      <p>Новый вопрос будет рассматриваться отдельно, я подключу коллег. Пожалуйста, ожидайте ответ в обращении №111.</p>
-      <p><mark>Данный вопрос выделил в новый диалог. Он будет рассматриваться отдельно. Его необходимо передать коллеге, ожидайте, пожалуйста.</mark></p>
-      <p>Ваш новый вопрос выделил в отдельное обращение №000. Вам ответит мой коллега, ожидайте, пожалуйста.</p>
-    </div>
-    <div class="sketch">
-      <h2>Извинения за длительное ожидание ответа:</h2>
-      <p>Здравствуйте. Спасибо за ожидание ответа. Сейчас у нас очень большой поток обращений, поэтому получилось так долго. Приношу свои извинения. Постараемся разобрать и решить Ваш вопрос оперативно.</p>
-      <p><mark>Благодарю Вас за ожидание. Поступает большой поток обращений, не всегда удаётся оперативно отвечать. Приношу свои извинения.</mark></p>
-      <p>Также обращаю Ваше внимание, что в чате нет возможности решать несколько вопросов параллельно. К решению нового вопроса мы сможем перейти после закрытия текущего.
-        Если новый вопрос для Вас актуальнее - сообщите, в таком случае досрочно закроем начальный вопрос и перейдем к новому.</p>
-      <p>Обращаю Ваше внимание, что в чате нет возможности решать несколько вопросов параллельно. К решению новых вопросов мы сможем перейти после решения текущего.
-        В случае необходимости, Вы можете изменить очередность рассмотрения вопросов, если один из вопросов для Вас более важен, чем другие.</p>
-    </div>
-    <div class="sketch">
-      <h2>Стандартная фраза при удачном завершении диалога:</h2>
-      <p>Пожалуйста, рад что вопрос решился. Удачного дня!</p>
-      <p>Пожалуйста. Если у Вас не осталось больше вопросов, то с вашего позволения я закрою этот чат.</p>
-      <p><mark>Хорошо. В таком случае я на сегодня с Вами прощаюсь. Спасибо что пользуетесь нашим продуктом и хорошего Вам дня.</mark></p>
-    </div>
-    <div class="sketch">
-      <h2>Выявление бага, написание фичи:</h2>
-      <p>В отделе разработок уже есть заявка по доработке данного функционала. Я добавил Ваше обращение к этой заявке для повышения её приоритета у разработчиков.
-         Вы получите уведомление о результатах рассмотрения и реализации, даже если это обращение будет закрыто.
-         Обращения закрываются автоматически через 3 дня. Закрытие этого обращения не означает прекращение работы над заявкой в отделе разработок.</p>
-      <p>На основе Вашего обращения создал заявку в отдел разработок.
-         Вы получите уведомление о результатах рассмотрения и реализации этой заявки, даже если это обращение будет закрыто.
-         Обращения закрываются автоматически через 3 дня. Закрытие этого обращения не означает прекращение работы над заявкой в отделе разработок.</p>
-      <p>Спасибо, наблюдаю такое же поведение на тестовом портале, зафиксировал заявку для разработчиков. Как только будет решение, Вам обязательно придет автоматическое уведомление на почту.
-         Спасибо за сигнал.</p>
-      <p>На данный момент такой возможности нет, но в отделе разработок уже есть заявка на эту доработку. Я повышу приоритет этого вопроса на основании Вашего обращения. Когда такая возможность будет реализована, мы обязательно уведомим Вас автоматическим сообщением на почту.
-         Спасибо за обратную связь.</p>
-      <p>Сейчас данная функция/опция/настройка не реализована. Но я передам Ваше пожелание в отдел разработок в виде заявки на доработку. Когда будут новости по этой заявке, и такая возможность появится, Вам придет автоматическое уведомление на почту.
-         Спасибо за обратную связь.</p>
-      <p>К сожалению, я не могу назвать Вам срок решения, так как это полностью зависит от планов и загруженности отдела разработок. Но как только будут новости, мы сразу Вас уведомим.
-         Спасибо за понимание и терпение.</p>
-      <p>Hello. I apologize for the long wait.
-        You’ll be pleased to know that our development team has already started fixing this bug. They hope to have it done by in one of the next update. Stay tuned!
-        Let’s hope this will be the last bug in our product:) Thanks for using Bitrix24 and have a great day!</p>
-    </div>
-    <div class="sketch">
-      <h2>Инструкция для отключения кастомного функционала:</h2>
-      <p>Причиной вашей ситуации может быть сторонний функционал. Чтобы подтвердить или исключить его влияние, предлагаю переименовать папки/файлы, в которых он может быть (если есть эти папки/файлы на сайте):<br>
-      - /local/<br>
-      - /bitrix/templates/.default/components/bitrix/<br>
-      - /bitrix/php_interface/init.php<br>
-      <br>
-     Также, влияние могут оказывать сторонние модули в папке "/bitrix/modules/".<br>
-     Отличить стандартный модуль от стороннего можно наличием точки в названии папки модуля. Если точка есть - сторонний модуль. Например, "/bitrix/modules/iblock" - стандартный, а "/bitrix/modules/asd.iblock" - сторонний.<br>
-     Такие папки тоже нужно переименовать.<br>
-     <br>
-     Переименовать можно, добавив в начале названия любой символ, например, символ минуса: "-".<br>
-     Сначала нужно переименовать все указанные папки/файлы, а уже потом проверять влияние переименования.<br>
-    <br>
-    Важно!<br>
-    Переименование нужно делать только по FTP, чтобы иметь возможность вернуть прежние названия и восстановить работу сайта.<br>
-    Настоятельно рекомендуем это делать в период минимальной посещаемости сайта, так как отключение кастомного функционала может исказить отображение сайта на некоторое время.<br>
-    <br>
-    Если переименование исправляет ситуацию, то вы можете обратиться к разработчику этого функционала для решения вопроса или оставить папки/файлы переименованными.<br>
-    Найти точную подпапку с кастомным функционалом, который нарушает работу сайта, можно путем обратного переименования с поочередной проверкой статуса проблемы.<br>
-    Если это не поможет, то мы продолжим диагностику.</p>
-    </div>
-    <div class="sketch">
-      <h2>Стандартная фраза при некоммерческой техподдержке:</h2>
-      <p>У вас указан уровень поддержки "Некоммерческая поддержка". Из-за этого скорость ответов техподдержки снижена.<br>
-         Вы можете указать в сообщении Ваш активный лицензионный ключ и тогда в обращении будет изменен уровень поддержки на коммерческий, а скорость ответов техподдержки увеличится.
-         Либо вы можете зарегистрировать лицензионный ключ на странице: http://www.1c-bitrix.ru/support/key_info.php<br>
-         Тогда уровень поддержки в Ваших новых обращениях будет автоматически определен как коммерческий.</p>
-      <p>Добрый день.
-         Заметил, что у Вас на сайте используется лицензионный ключ, срок которого истек %тогда-то%. По нашим правилам, техническая поддержка оказывается только пользователям и сайтам с активной лицензией.
-         Вам следует приобрести продление ключа для продолжения диагностики нашими силами, либо обратиться к сторонним программистам для получения помощи в индивидуальном порядке.</p>
-      <p>Добрый день.
-         В данном обращении у Вас указан уровень поддержки "Некоммерческая поддержка". По нашим правилам, техническая поддержка оказывается только пользователям и сайтам с активной лицензией.
-         Вам следует приобрести продление ключа для продолжения диагностики нашими силами, либо обратиться к нашим партнерам (https://www.1c-bitrix.ru/partners/) для получения помощи в индивидуальном порядке. Также, партнер сможет подобрать для вас оптимальное продление лицензии под Ваши задачи.</p>
-      <p>У вас указан уровень поддержки "Некоммерческая поддержка". Из-за этого скорость ответов снижена. Более того, по нашим правилам, техническая поддержка оказывается только пользователям и сайтам с активной лицензией. Вам следует приобрести активный лицензионный ключ для продолжения диагностики данной проблемы нашими силами, либо обратиться к нашим партнерам (www.bitrix24.ru/partners/) для получения помощи в индивидуальном порядке. Также, партнер сможет подобрать для вас оптимальную лицензию под Ваши задачи. Если у Вас уже есть активный лицензионный ключ - Вы можете указать его в ответном сообщении и тогда в данном обращении будет изменен уровень поддержки на коммерческий, и мы сможем приступить к диагностике возникшей ситуации.</p>
-    </div>
-    <div class="sketch">
-      <h2>Стандартная фраза при наличии идей и пожеланий:</h2>
-      <p>Если у Вас есть предложения по доработке продукта, Вы можете оставить их на нашем Сайте Идей: http://idea.1c-bitrix.ru/<br>
-        Если доработка понравится другим пользователям и разработчикам, то она обязательно будет включена в план на реализацию.</p>
-    </div>
-    <div class="sketch">
-      <h2>Разные случаи:</h2>
-      <p>Вы можете обратиться к нашим партнерам (<mark>https://www.1c-bitrix.ru/partners/</mark>) за помощью в реализации данной задачи.</p>
-      <p>Настройка правил переадресации через mod_rewrite часто нетривиальная задача, которая требует детального изучения документации этого модуля на английском языке (http://httpd.apache.org/docs/current/mod/mod_rewrite.html). Модуль не является частью нашего продукта, а свободно распространяется как часть веб сервера Apache.
-        А учитывая, что решение обычно требует тестирования и отладки, к сожалению, мы просто не можем консультировать по этим вопросам в рамках поддержки нашего продукта.</p>
-      
-      <p>Могу ли я на время диагностики отключить сторонние модули и скрипты, используемые на вашем сайте (например, в файле "/bitrix/php_interface/init.php" или каталогах сторонних модулей)?
-      Должен предупредить, что при отключении сторонних модулей и скриптов на сайте могут выводиться ошибки в зависимости от интеграции данных скриптов в работу сайта.</p>
-    </div>
-    <div class="sketch">
-      <h2>Стандартная фраза при необходимости отладить бизнес-процесс (<a rel="noopener noreferrer" class="simple" target="_blank" href="http://jabber.bx/view.php?id=82886">Мантис</a>):</h2>
-      <p>Боюсь что выполнить отладку данного шаблона в рамках техподдержки мы не можем. Я прикрепил Ваше обращение к заявке в отдел разработки на реализацию встроенного механизма для отладки бизнес-процессов.
-         Как только такой функционал появится, Вам придет уведомление на Вашу почту и в это обращение, даже если оно будет закрыто. Сейчас, для самостоятельной отладки Вашего бизнес-процесса, Вы можете добавить
-         в шаблон бизнес-процесса действие "Запись в отчет" (после каждого действия) и выводить таким образом в отчет все изменения, которые производите. Чтобы отследить, корректно ли передаются значения в действиях.
-         Таким образом в журнале БП можно будет проверить, на каком шаге возникает ошибка. <br> Написание бизнес-процессов очень похоже на написание программ, поэтому мы не консультируем в рамках технической поддержки
-         по деталям реализации конкретных сценариев, не можем выполнять отладку шаблонов БП. <br>Вы можете свести данный шаблон к нескольким (1-2) действиям и проверить, будет ли работать функционал?<br>
-         Также отмечу, что вам доступны обновления. Не забывайте делать резервное копирование перед установкой обновлений.</p>
-    </div>
-    <div class="sketch">
-      <h2>Порядок выбор отправителя при отправке письма роботом:</h2>
-      <p>Если в сделке есть привязка и к компании, и к контактам, то письмо/смс уйдет контакту, а не компании.<br> Если контактов несколько - то отправка будет осуществлена только первому контакту в списке. Если у одного контакта несколько почтовых ящиков/телефонов, то только первому ящику/телефону в списке.<br>
-        К сделке можно привязать и только компанию, без контакта. В таком случае отправка будет осуществлена на адрес/телефон компании.<br>
-        Если на Вашем тарифе доступен дизайнер бизнес-процессов, Вы можете настраивать роботов в дизайнере БП, внутри которого можно использовать более широкий арсенал возможностей, например вместо действия "Отправить письмо" можно использовать "Почтовое сообщение", которое позволяет задать сразу несколько получателей письма.</p>
-    </div>
-    <div class="sketch">
-      <h2>Расхождение в показателях статистики:</h2>
-      <p>Возможные причины увеличения хитов посетителей в статистике нашего продукта:<br>
-        1. У Вас есть задание на cron'е, в котором используется ядро Продукта, но не используется константа NO_KEEP_STATISTIC.<br>
-        2. У Вас нет поисковика в "Аналитика - Поисковики - Индексация - Список", который индексирует сайт и распознаётся как посетитель, а не как поисковик.<br>
-        Можно перечислить отличия между сторонними счетчиками и счетчиком "Битрикс" которые явно влияют на точность:<br>
-        1) Пользователь отключивший загрузку картинок у себя в браузере не будет фиксироваться сторонним счетчиком, но будет фиксироваться "Битрикс";<br>
-        2) "Битрикс" считает абсолютно все заходы на все страницы сайта в том числе и административные. Сторонний счетчик считает только те страницы, где он размещен.
-        В том числе считаются и обращения при скачивании файлов (если эти скачивания фиксируются в статистике).<br>
-        3) Зачастую на сайт заходят программы (боты, качалки и т.д. и т.п.) которые зачастую не поддерживают загрузку изображений и соответственно не засчитываются сторонними счетчиками (см. п. 1);<br>
-        4) Часто бывает что загрузка стороннего счетчика прерывается по таймауту браузера (к примеру когда на сервере счетчика большая нагрузка и он не успевает все обработать) в этом случае ни посетитель ни сессия не засчитаются в сторонней системе.
-        Другими словами если страница отображается, то далеко не факт, что сторонний счетчик это зафиксирует. В отличии от этого "Битрикс" действует от обратного: страница не отобразиться пока статистика не отработает.<br>
-        Вот в целом и все отличия.<br>
-        Тут еще многое зависит от того как кто считает. К примеру, для Hotlog'а окончание сессии - это факт того, что пользователь не загружал страницы сайта в течении какого то интервала времени (т.е. не проявлял активность).
-        Для "Битрикс" сессия - это PHP сессия которая также имеет свой интервал, время окончания которой может отличаться от Hotlog'овского.<br>
-        На самом деле если посмотреть повнимательнее, то даже статистики SpyLog, Hotlog, Mail.ru и т.д. довольно прилично отличаются друг от друга и это с учетом того что принципы сбора у них одни и те же. А в нашем случае у нас еще и принцип сбора статистики совершенно другой.</p>
-    </div>
-    <div class="sketch">
-      <h2>Не удаётся привязать сайт к Яндекс.Директ:</h2>
-      <p>Ошибка часто возникает, если домены, указанные на стороне Яндекс и Битрикс, отличаются. Например, на стороне Яндекс сайт указан с www, а в настройках Главного модуля без www.
-        Или же указан протокол https, а сайт работает по http. Можно попробовать в настройках Яндекса вообще удалить протокол из адреса сайта, часто это помогает. Проверьте, пожалуйста, данный момент на стороне Яндекса и попробуйте разные варианты написания (без www, без протокола).
-      </p>
-    </div>
-    <div class="sketch">
-      <h2>Источники заголовков, описаний, ключевых слов:</h2>
-      <p>Заголовок страницы может задаваться различными источниками:<br>
-      - настройками инфоблоков (Контент > Инфоблоки > Типы инфоблоков > Название_инфоблока > вкладка SEO или Контент > Инфоблоки > Название_инфоблока > Элемент_инфоблока > вкладка SEO);<br>
-      - настройками компонента, который выводит те или иные элементы на страницу (Настройки компонента в режиме "Правка" в визуальной части сайта);<br>
-      - настройками в визуальной части из панели управления (Изменить раздел > Свойства раздела или Изменить страницу > Заголовок и свойства страницы или SEO);<br>
-      - при помощи кодов, встроенных в шаблон сайта и для их изменения необходимо редактировать сам шаблон (https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=3435&LESSON_PATH=3913.4564.4930.4936.3435
-      </p>
-    </div>
-    <div class="sketch">
-      <h2>Запрет автоматической смены раскладки клавиатуры:</h2>
-      <p>В параметрах стандартного компонента bitrix:catalog.search надо добавить строку:<br>
-      "USE_LANGUAGE_GUESS" => "N"<br>
-      Путь до файла: bitrix > components > bitrix > catalog.search > templates > .default > template.php<br>
-      "USE_LANGUAGE_GUESS" => $arParams["USE_LANGUAGE_GUESS"] - было<br>
-      "USE_LANGUAGE_GUESS" => "N" - стало</p>
-    </div>
-    <div class="sketch">
-      <h2>Разница между датами в БП:</h2>
-      <p>В функции используются стандартные параметры из PHP (https://www.php.net/manual/en/dateinterval.format.php).<br>
-      Пример функции, с выводом разницы в месяцах, днях, часах, минутах, секундах:<br>
-      =datediff({=Document:DATE_CREATE}, {=Variable:time},'%m, %d, %h, %i , %s')</p>
-    </div>
-    <div class="sketch">
-      <h2>SQL запрос для проверки лога отправленных сообщений типа FORM:</h2>
-      <p>select * from b_event where event_name like '%form%' order by date_insert desc</p>
-    </div>
-    <div class="sketch">
-      <h2>SQL запрос для проверки лога отправленных сообщений типа MSG:</h2>
-      <p>select * from b_event where event_name like '%MSG_TYPE%' order by date_insert desc</p>
-    </div>
-    <div class="sketch">
-      <h2>Файл с логом сервера:</h2>
-      <p>logs/nginx_error</p>
-    </div>
-    <div class="sketch">
-      <h2>Вход под другим пользователем через PHP-код (облако):</h2>
-      <p>$USER->Authorize(1, true);</p>
-    </div>
-    <div class="sketch">
-      <h2>Перезапись файлов модуля:</h2>
-      <p>/bitrix/admin/update_system.php?lang=ru&BX_SUPPORT_PROTOCOL#=Y</p>
-    </div>
-  </template>
 <script>
-const data=[
-  [
-    "Наш портал",
-    "https://bitrix24.team/"
-  ],
-  [
-    "Демо портал (основной)",
-    "https://portalbiggeek.bitrix24.ru/"
-  ],
-  [
-    "Демо портал (HRM)",
-    "https://bitrix-hrm.dev.wehive.digital/"
-  ],
-  [
-    "Демо портал (Векус)",
-    "https://pre-sale.vekus.ru/"
-  ],
-  [
-    "Демо портал (Лиля)",
-    "https://lilja.bitrix24.ru/"
-  ],
-  [
-    "Почта",
-    "https://mail.office.bitrix.ru/owa/"
-  ],
-  [
-    "Мантис",
-    "http://jabber.bx/"
-  ],
-  [
-    "Тикеты",
-    "https://dev.1c-bitrix.ru/bitrix/admin/bx_ticket_list.php"
-  ],
-  [
-    "КМБ",
-    "http://kmb.support.bx/"
-  ],
-  [
-    "ElasticSearch (Gradio)",
-    "http://supnese.bx/"
-  ],
-  [
-    "Обучающие курсы",
-    "learning.html"
-  ],
-  [
-    "Отслеживаемые чаты",
-    "https://lilja.bitrix24.ru/company/lists/205/view/0/?list_section_id="
-  ],
-  [
-    "Ответственные по категориям",
-    "https://bitrix24.team/desktop_app/iframe/category/"
-  ],
-  [
-    "Диагностика - Пользователи",
-    "https://c.bitrix24.com/bitrix/admin/bx_user_check.php?lang=ru"
-  ],
-  [
-    "Диагностика - Сайты",
-    "https://c.bitrix24.com/bitrix/admin/controller_member_admin.php?lang=ru"
-  ],
-  [
-    "Документация разработчиков",
-    "http://docs.bx/R&D/bitrix_dev/modules/general/structure"
-  ],
-  [
-    "Bitrix API Online",
-    "https://bxapi.ru/"
-  ],
-  [
-    "Статус доступности",
-    "http://status-backend.bitrix24.ru/"
-  ],
-  [
-    "Анализ HAR-файлов",
-    "https://toolbox.googleapps.com/apps/har_analyzer/"
-  ],
-  [
-    "ROT-13 конвертер",
-    "https://rot13.com/"
-  ],
-  [
-    "Шаблоны ответов",
-    "sketch.html"
-  ],
-  [
-    "Google Translate",
-    "https://translate.google.com"
-  ],
-  [
-    "Статитистика по тикeтам",
-    "https://www.1c-bitrix.ru/bitrix/admin/support_report.php"
-  ],
-  [
-    "Статистика по чатам",
-    "https://bitrix24.team/services/openlines/bx_stat.php"
-  ],
-  [
-    "Премия по тикетам",
-    "https://www.1c-bitrix.ru/bitrix/admin/support_bonus.php"
-  ],
-  [
-    "Премия по чатам",
-    "https://bitrix24.team/services/openlines/bonus.php"
-  ],
-  [
-    "Кибана",
-    "https://es-ru-001.bx24.net/app/kibana"
-  ],
-  [
-    "Онлайн декодер",
-    "https://www.online-decoder.com/ru"
-  ]
+const groups=[
+  {title:"Порталы", items:[
+    ["ENT portal","https://ent24.bitrix24.ru/","office",0],
+    ["BOX portal","https://mihnevich-online.ru/","box",1],
+    ["NFR portal (demo)","https://devops-lab.bitrix24.ru/","code",3],
+    ["ENT portal (demo)","https://portalbiggeek.bitrix24.ru/","play",0],
+    ["HRM portal (demo)","https://bitrix-hrm.dev.wehive.digital/","users",2],
+    ["SUP portal (demo)","https://lilja.bitrix24.ru/","user",4]
+  ]},
+  {title:"Поддержка", items:[
+    ["Почта","https://mail.office.bitrix.ru/owa/","mail",0],
+    ["Мантис","http://jabber.bx/","bug",3],
+    ["Тикеты","https://dev.1c-bitrix.ru/bitrix/admin/bx_ticket_list.php","ticket",1],
+    ["КМБ","http://kmb.support.bx/","book",2]
+  ]},
+  {title:"Команда и обучение", items:[
+    ["Обучающие курсы","learning.html","cap",3],
+    ["Ответственные по категориям","https://bitrix24.team/desktop_app/iframe/category/","users",1],
+    ["Диагностика пользователей","https://c.bitrix24.com/bitrix/admin/bx_user_check.php?lang=ru","user",0],
+    ["Диагностика сайтов","https://c.bitrix24.com/bitrix/admin/controller_member_admin.php?lang=ru","web",4]
+  ]},
+  {title:"Инструменты", items:[
+    ["Документация разработчиков","http://docs.bx/R&D/bitrix_dev/modules/general/structure","book",0],
+    ["Bitrix API Online","https://bxapi.ru/","code",1],
+    ["Статус доступности","http://status-backend.bitrix24.ru/","pulse",2]
+  ]},
+  {title:"AI-сервисы", wide:true, items:[
+    ["VibeCode","https://vibecode.bitrix24.tech/","code",1],
+    ["DeepSeek","https://chat.deepseek.com/","chat",0],
+    ["ChatGPT","https://chatgpt.com/","spark",2],
+    ["Codex Support","https://bitrix24.team/services/openlines/codex/","terminal",3],
+    ["AI Speech","https://aistudio.yandex.ru/platform/link/speechkit/playground?tab=text-to-speech","wave",4]
+  ]}
 ];
+const data=groups.flatMap(group=>group.items);
 const $=s=>document.querySelector(s);
 const paths={
 pin:'M6 3H18V5L16 6V12L20 15V16H4V15L8 12V6L6 5ZM12 16V22',
 moon:'M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z',
 sun:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1V3M1 12H3M12 21V23M21 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',
-search:'M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M15 15L21 21',
-ip:'M2 4H22V17H2ZM8 21H16M12 17V21',copy:'M8 8H21V21H8ZM4 15H3V3H15V4',down:'M6 9L12 15L18 9',
-home:'M2 11L12 3L22 11M5 10V21H10V14H14V21H19V10',
+ip:'M2 4H22V17H2ZM8 21H16M12 17V21',copy:'M8 8H21V21H8ZM4 15H3V3H15V4',
+box:'M12 2L22 7V17L12 22L2 17V7ZM2 7L12 12L22 7M12 12V22M7 4.5L17 9.5',
 play:'M3 4H21V18H3ZM10 8L15 11L10 14ZM8 21H16',
 users:'M4 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1 20Q1 14 8 14T15 20M16 5Q22 8 16 12M18 15Q22 16 22 20',
 office:'M4 21V3H15V21ZM15 9H21V21H15M8 7H11M8 11H11M8 15H11',
@@ -552,21 +285,20 @@ chat:'M3 4H21V17H10L4 21V17H3ZM8 9H16M8 13H13',
 web:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12H22M12 2Q3 12 12 22Q21 12 12 2',
 code:'M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21',
 pulse:'M2 12H7L10 7L14 21L17 12H22',
-file:'M5 2H14L20 8V22H5ZM14 2V8H20M9 13H16M9 17H14',
-swap:'M3 8H21L16 3M21 16H3L8 21',chart:'M4 20V12M12 20V4M20 20V8'
+spark:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2V8M16 5H22',
+terminal:'M2 4H22V20H2ZM6 9L9 12L6 15M12 15H17',
+wave:'M3 10V14M7 6V18M12 2V22M17 7V17M21 10V14'
 };
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
-const keys='home play users office user mail bug ticket book search cap chat users user web book code pulse file swap file web chart chart ticket chat chart code'.split(' ');
-const colors=['#1971df #e7f2ff','#8151ce #f1eaff','#008775 #dff7f0','#cf5717 #ffecdf','#c14272 #fbe4ef','#176da1 #e0f6ff'],palette='01234031253210401231';
-const groups=['Порталы','Поддержка','Команда и обучение','Инструменты','Дополнительные ссылки'];
-const names=['Наш портал','Основной демопортал','Демопортал HRM','Демопортал Векус','Демопортал Лили','Почта','Мантис','Тикеты','КМБ','ElasticSearch (Gradio)','Обучающие курсы','Отслеживаемые чаты','Ответственные по категориям','Диагностика пользователей','Диагностика сайтов','Документация разработчиков','Bitrix API Online','Статус доступности','Анализ HAR-файлов','Конвертер ROT-13','Шаблоны ответов','Google Translate','Статистика по тикетам'];
+
+const colors=['#1971df #e7f2ff','#8151ce #f1eaff','#008775 #dff7f0','#cf5717 #ffecdf','#c14272 #fbe4ef','#176da1 #e0f6ff'];
+
 const dialog=$('dialog'),popup=$('#addresses'),ip=$('#ip'),theme=$('#theme');
 function read(k,d){try{return JSON.parse(localStorage.getItem('bl.'+k))??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('bl.'+k,JSON.stringify(v))}catch{}}
 const savedPins=read('pins',[]);
 const pins=new Set(Array.isArray(savedPins)?savedPins:[]);
 ip.insertAdjacentHTML('afterbegin',icon('ip'));
-$('summary').insertAdjacentHTML('beforeend',icon('down'));
 function mode(d){
   document.body.classList.toggle('dark',d);
   theme.innerHTML=icon(d?'sun':'moon');
@@ -587,20 +319,19 @@ for(const addr of ['92.50.195.50','83.219.151.30']){
   }
 }
 function row(i){
-  let [old,url]=data[i],name=names[i]||old,[c,t]=colors[palette[i]??i%6].split(' ');
+  const [name,url,key,color]=data[i], [c,t]=colors[color].split(' ');
   const title=pins.has(url)?'Открепить':'Закрепить в начале списка';
-  return '<div class="row"><a href="'+url+'" data-id="'+i+'" target="_blank" rel="noopener noreferrer"><i style="--c:'+c+';--t:'+t+'">'+icon(keys[i])+'</i>'+name+'</a><button class="pin" data-n="'+i+'" title="'+title+'" aria-label="'+title+' — '+name+'" aria-pressed="'+pins.has(url)+'">'+icon('pin')+'</button></div>'
+  return '<div class="row"><a href="'+url+'" data-id="'+i+'" target="_blank" rel="noopener noreferrer"><i style="--c:'+c+';--t:'+t+'">'+icon(key)+'</i>'+name+'</a><button class="pin" data-n="'+i+'" title="'+title+'" aria-label="'+title+' — '+name+'" aria-pressed="'+pins.has(url)+'">'+icon('pin')+'</button></div>'
 }
 function render(){
   const rank=new Map([...pins].map((url,index)=>[url,index]));
   const priority=i=>rank.get(data[i][1])??-1;
   $('#links').innerHTML='';
-  groups.forEach((g,k)=>{
-    const ids=data.map((_,i)=>i).filter(i=>Math.min(4,Math.floor(i/5))===k);
+  groups.forEach(({title,items,wide})=>{
+    const ids=items.map(item=>data.indexOf(item));
     ids.sort((a,b)=>priority(b)-priority(a)||a-b);
     const rows=ids.map(row).join('');
-    if(k===4)$('#extra').innerHTML=rows;
-    else $('#links').insertAdjacentHTML('beforeend','<article><h2>'+g+'<small>'+ids.length+'</small></h2>'+rows+'</article>');
+    $('#links').insertAdjacentHTML('beforeend','<article'+(wide?' class="wide"':'')+'><h2>'+title+'<small>'+ids.length+'</small></h2><div class="items">'+rows+'</div></article>');
   });
 }
 document.addEventListener('keydown',e=>{
@@ -620,10 +351,10 @@ document.addEventListener('click',e=>{
   let a=e.target.closest('a[data-id]');
   if(!a)return;
   let i=+a.dataset.id;
-  if(i===10||i===20){
+  if(data[i][1]==='learning.html'){
     e.preventDefault();
-    $('#doc').replaceChildren($('#doc'+i).content.cloneNode(true));
-    $('dialog strong').textContent=names[i];dialog.showModal();dialog.scrollTop=0
+    $('#doc').replaceChildren($('#courses').content.cloneNode(true));
+    $('dialog strong').textContent=data[i][0];dialog.showModal();dialog.scrollTop=0
   }
 });
 $('.close').onclick=()=>dialog.close();
