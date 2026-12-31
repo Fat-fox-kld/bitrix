@@ -99,6 +99,32 @@ dialog strong{font-size:20px}
   #theme{width:35px}
   .portal{width:calc(100% - 133px);font-size:15px;padding:0 9px}
 }
+.switcher{display:flex;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--muted);gap:2px}
+.switcher button{height:30px;border-radius:9px;padding:0 12px;gap:6px}
+.switcher svg{width:16px;height:16px}
+.switcher [aria-pressed=true]{background:#16393c;color:white}
+.evening,.home .morning{display:none}
+.home .evening{display:block}
+.home .hero{background:linear-gradient(#15203e,#575381 54%,#ed9689);color:white}
+.home .hero strong span{color:#ffb36b}
+.home .switcher [aria-pressed=true],.home .portal{background:#ffb36b;color:#222039}
+.home .portal svg{color:#71350e}
+.home .portal:hover,.home .portal:focus-visible{background:#ffcb90}
+@media(min-width:761px) and (max-width:980px){
+  .switcher button{padding-inline:8px}
+  .switcher svg,#ip svg{display:none}
+}
+@media(max-width:620px){
+  .switcher{position:absolute;top:50px;left:0}
+  .switcher button{height:29px;font-size:13px}
+  .crescent{transform:translate(150px,-14px)}
+  .home .evening{height:150px;right:-30px}
+  .home .portal{width:min(210px,calc(100% - 166px))}
+}
+@media(max-width:390px){
+  .home .evening{height:130px;right:-33px}
+  .home .portal{width:calc(100% - 127px)}
+}
 </style>
 </head>
 <body>
@@ -107,9 +133,14 @@ dialog strong{font-size:20px}
 <header>
 <svg viewBox="0 0 42 42" style="height:38px;width:36px;stroke:none" aria-hidden="true"><path fill="#fa7024" d="M1 2L15 10Q21 8 27 10L41 2L39 26L21 40L3 26Z"/><path fill="#ff9942" d="M1 2L19 19L21 40L3 26Z"/><path fill="white" d="M3 26Q13 23 21 34Q29 23 39 26L21 40Z"/><path fill="#23303a" d="M17 34H25L21 40Z M9 19L16 22L15 25L10 23Z M33 19L26 22L27 25L32 23Z"/></svg>
 <strong>Bitrix <span>Links</span></strong>
-<button class="box" id="ip" aria-expanded="false">IP-адреса</button><button class="box" id="theme"></button><div id="addresses" hidden></div>
+<button class="box" id="ip" aria-expanded="false">IP-адреса</button>
+<div class="switcher" role="group" aria-label="Режим страницы">
+  <button id="workMode" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4Q8 3 9 3H15Q16 3 16 4V7M2 12Q12 16 22 12M12 12V16"/></svg>Работа</button>
+  <button id="homeMode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11L12 3L22 11M5 9V21H10V14H14V21H19V9"/></svg>Дом</button>
+</div>
+<button class="box" id="theme"></button><div id="addresses" hidden></div>
 </header>
-<svg class="scene" viewBox="0 0 1050 248" aria-hidden="true">
+<svg class="scene morning" viewBox="0 0 1050 248" aria-hidden="true">
 <defs><linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".54" stop-color="#fff"/></linearGradient><mask id="haze"><rect width="1050" height="248" fill="url(#fade)"/></mask>
 <path id="pine" d="M0 0L-10 33L-5 30L-17 55L-10 51L-23 80L-14 76L-30 107L-3 100V118H3V100L29 106L15 77L23 80L9 51L17 55L5 30L10 33Z"/>
 </defs><g mask="url(#haze)">
@@ -164,7 +195,79 @@ dialog strong{font-size:20px}
 <path d="M30 9L47 22L32 30ZM79 4L77 31L65 18Z"/>
 <path fill="#fff1d2" d="M13 57Q45 57 57 48L52 57L73 56L48 79L23 68Z"/><path d="M12 56L22 56L17 63ZM34 44L45 42L39 48Z"/>
 </g></g></svg>
-<a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24">Let’s work!<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
+<svg class="scene evening" viewBox="0 0 1050 248" aria-hidden="true">
+<defs><linearGradient id="duskFade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".54" stop-color="#fff"/></linearGradient><mask id="duskHaze"><rect width="1050" height="248" fill="url(#duskFade)"/></mask>
+<path id="fir" d="M0 0L-10 33L-5 30L-17 55L-10 51L-23 80L-14 76L-30 107L-3 100V118H3V100L29 106L15 77L23 80L9 51L17 55L5 30L10 33Z"/>
+<radialGradient id="warmth"><stop stop-color="#ffab49" stop-opacity=".85"/><stop offset="1" stop-color="#ff6820" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#fffadf" stop-opacity=".37"/><stop offset="1" stop-color="#d7ccff" stop-opacity="0"/></radialGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#faac91"/><stop offset="1" stop-color="#7572b6"/></linearGradient>
+</defs><g mask="url(#duskHaze)">
+<g class="crescent"><circle cx="556" cy="56" r="77" fill="url(#halo)"/>
+<path fill="#fff1cd" d="M566 27A30 30 0 1 0 583 69A28 28 0 0 1 566 27Z"/></g>
+<g fill="#fff4dd"><circle cx="102" cy="7" r="0.65"/><circle cx="239" cy="93" r="1.3"/><circle cx="376" cy="72" r="1"/><circle cx="513" cy="57" r="0.8"/><circle cx="650" cy="48" r="0.65"/><circle cx="787" cy="45" r="1.3"/><circle cx="924" cy="48" r="1"/><circle cx="127" cy="57" r="0.8"/><circle cx="264" cy="72" r="0.65"/><circle cx="401" cy="93" r="1.3"/><circle cx="538" cy="7" r="1"/><circle cx="675" cy="40" r="0.8"/><circle cx="812" cy="79" r="0.65"/><circle cx="949" cy="11" r="1.3"/><circle cx="152" cy="62" r="1"/><circle cx="289" cy="119" r="0.8"/><circle cx="426" cy="69" r="0.65"/><circle cx="563" cy="25" r="1.3"/><circle cx="700" cy="100" r="1"/><circle cx="837" cy="68" r="0.8"/><circle cx="974" cy="42" r="0.65"/><circle cx="177" cy="22" r="1.3"/><circle cx="314" cy="8" r="1"/><circle cx="451" cy="113" r="0.8"/><circle cx="588" cy="111" r="0.65"/><circle cx="725" cy="115" r="1.3"/><circle cx="862" cy="12" r="1"/><circle cx="999" cy="28" r="0.8"/><circle cx="202" cy="50" r="0.65"/><circle cx="339" cy="78" r="1.3"/><circle cx="476" cy="112" r="1"/><circle cx="613" cy="39" r="0.8"/><circle cx="750" cy="85" r="0.65"/><circle cx="887" cy="24" r="1.3"/><circle cx="1024" cy="82" r="1"/><circle cx="227" cy="33" r="0.8"/><circle cx="364" cy="103" r="0.65"/><circle cx="501" cy="66" r="1.3"/><circle cx="638" cy="35" r="1"/><circle cx="775" cy="10" r="0.8"/><circle cx="912" cy="104" r="0.65"/><circle cx="115" cy="91" r="1.3"/><circle cx="252" cy="84" r="1"/><circle cx="389" cy="83" r="0.8"/><circle cx="526" cy="88" r="0.65"/><circle cx="663" cy="99" r="1.3"/><circle cx="800" cy="116" r="1"/><circle cx="937" cy="26" r="0.8"/><circle cx="140" cy="55" r="0.65"/><circle cx="277" cy="90" r="1.3"/><circle cx="414" cy="18" r="1"/><circle cx="551" cy="65" r="0.8"/><circle cx="688" cy="118" r="0.65"/><circle cx="825" cy="64" r="1.3"/><circle cx="962" cy="16" r="1"/><circle cx="165" cy="87" r="0.8"/><circle cx="302" cy="51" r="0.65"/><circle cx="439" cy="21" r="1.3"/><circle cx="576" cy="110" r="1"/><circle cx="713" cy="92" r="0.8"/><circle cx="850" cy="80" r="0.65"/><circle cx="987" cy="74" r="1.3"/><circle cx="190" cy="74" r="1"/><circle cx="327" cy="80" r="0.8"/><circle cx="464" cy="92" r="0.65"/><circle cx="601" cy="110" r="1.3"/><circle cx="738" cy="21" r="1"/><circle cx="875" cy="51" r="0.8"/><circle cx="1012" cy="87" r="0.65"/><circle cx="215" cy="16" r="1.3"/><circle cx="352" cy="64" r="1"/><circle cx="489" cy="118" r="0.8"/><circle cx="626" cy="65" r="0.65"/><circle cx="763" cy="18" r="1.3"/><circle cx="900" cy="90" r="1"/><circle cx="103" cy="55" r="0.8"/><circle cx="240" cy="26" r="0.65"/><circle cx="377" cy="116" r="1.3"/>
+<path d="M430 42l1 5 5 1-5 1-1 5-1-5-5-1 5-1ZM684 76l1 5 5 1-5 1-1 5-1-5-5-1 5-1ZM319 91l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/></g>
+<path fill="#9a719a" d="M0 193L333 119L412 148L538 82L582 101L609 94L709 149L930 60L1050 119V248H0Z"/>
+<path fill="#715e91" d="M235 204L416 132L464 142L553 106L640 148L736 115L794 122L921 66L1050 103V248H0Z"/>
+<path fill="#454c7e" d="M145 218Q326 191 444 145L493 154L539 137L665 177L756 138L814 133L946 78L1050 112V248H145Z"/>
+<path fill="#283a62" d="M180 248Q330 173 477 172T650 198L752 164L908 147L1050 64V248Z"/>
+<path fill="url(#water)" d="M395 192H780V248H341Z"/><path fill="#ffce98" d="M620 198h111l-55 4zM564 211h86l-35 3zM660 218h38l-23 3zM588 231h53l-36 2zM522 241h49l-28 2z"/>
+<path fill="#1b2b4a" d="M0 248Q332 149 568 203L650 220Q562 228 429 248ZM1050 99L701 205L848 220L1050 232Z"/>
+<use href="#fir" fill="#111f37" transform="translate(345 153) scale(0.25)"/>
+<use href="#fir" fill="#172942" transform="translate(357 140) scale(0.39)"/>
+<use href="#fir" fill="#223156" transform="translate(369 132) scale(0.49)"/>
+<use href="#fir" fill="#111f37" transform="translate(381 131) scale(0.52)"/>
+<use href="#fir" fill="#172942" transform="translate(393 139) scale(0.45)"/>
+<use href="#fir" fill="#223156" transform="translate(405 153) scale(0.33)"/>
+<use href="#fir" fill="#111f37" transform="translate(417 156) scale(0.32)"/>
+<use href="#fir" fill="#172942" transform="translate(429 145) scale(0.45)"/>
+<use href="#fir" fill="#223156" transform="translate(441 140) scale(0.51)"/>
+<use href="#fir" fill="#111f37" transform="translate(453 143) scale(0.50)"/>
+<use href="#fir" fill="#172942" transform="translate(465 154) scale(0.40)"/>
+<use href="#fir" fill="#223156" transform="translate(477 170) scale(0.26)"/>
+<use href="#fir" fill="#111f37" transform="translate(489 160) scale(0.38)"/>
+<use href="#fir" fill="#172942" transform="translate(501 151) scale(0.49)"/>
+<use href="#fir" fill="#223156" transform="translate(513 149) scale(0.52)"/>
+<use href="#fir" fill="#111f37" transform="translate(525 156) scale(0.46)"/>
+<use href="#fir" fill="#172942" transform="translate(537 170) scale(0.34)"/>
+<use href="#fir" fill="#223156" transform="translate(900 198) scale(0.06)"/>
+<use href="#fir" fill="#111f37" transform="translate(912 183) scale(0.19)"/>
+<use href="#fir" fill="#172942" transform="translate(924 165) scale(0.34)"/>
+<use href="#fir" fill="#223156" transform="translate(936 151) scale(0.45)"/>
+<use href="#fir" fill="#111f37" transform="translate(948 146) scale(0.47)"/>
+<use href="#fir" fill="#172942" transform="translate(960 153) scale(0.38)"/>
+<use href="#fir" fill="#223156" transform="translate(972 129) scale(0.59)"/>
+<use href="#fir" fill="#111f37" transform="translate(984 98) scale(0.88)"/>
+<use href="#fir" fill="#172942" transform="translate(996 76) scale(1.07)"/>
+<use href="#fir" fill="#223156" transform="translate(1008 71) scale(1.09)"/>
+<use href="#fir" fill="#111f37" transform="translate(1020 87) scale(0.91)"/>
+<use href="#fir" fill="#172942" transform="translate(1032 95) scale(0.80)"/>
+<use href="#fir" fill="#223156" transform="translate(1044 44) scale(1.28)"/>
+<use href="#fir" fill="#111f37" transform="translate(1056 5) scale(1.64)"/>
+<path fill="#101b33" d="M570 248Q713 223 760 208Q799 196 861 205Q926 182 1050 171V248Z"/>
+<g transform="translate(740 221)">
+<circle cy="-24" r="92" fill="url(#warmth)"/>
+<ellipse cy="3" rx="60" ry="12" fill="url(#warmth)"/>
+<path fill="#692d29" d="M-30 -3L26 -11L30 -4L-26 5Z"/>
+<path fill="#391c27" d="M-26 -13L31 -2L28 5L-29 -6Z"/>
+<ellipse cx="27" cy="1" rx="4" ry="4.5" fill="#db7243"/>
+<path fill="#ff6022" d="M-19 -8Q-29 -18 -19 -40Q-19 -32 -12 -30Q-3 -45 -8 -65Q14 -50 12 -30L20 -40Q31 -19 17 -8Z"/>
+<path fill="#ffb138" d="M-14 -8Q-18 -14 -14 -26L-8 -21Q2 -32 2 -45Q18 -23 12 -8Z"/>
+<path fill="#fff1a7" d="M-6 -8Q-9 -16 -2 -23L-1 -17L5 -25Q11 -15 5 -8Z"/>
+<path fill="#ffb352" d="M-16 -57l-4 -9q9 5 4 9M6 -74l4 -8q2 6 -4 8M18 -49l5 -9q1 7 -5 9"/>
+<circle cx="-8" cy="-90" r="1.6" fill="#fff3ba"/><circle cx="-27" cy="-45" r="1.5" fill="#ffb64b"/>
+</g>
+<g fill="#231f35" transform="translate(764 61)">
+<path fill="#ed5d18" d="M78 141Q130 113 165 137Q180 148 193 135Q175 176 96 165L48 152Z"/>
+<path fill="#fff1d2" d="M145 129Q183 148 193 135Q183 157 150 163L160 153L145 155L156 146Z"/>
+<path fill="#fa7620" d="M51 58Q48 88 34 107L44 105L39 151H105Q132 123 94 91L75 53Z"/>
+<path fill="#c44815" d="M96 105Q70 106 75 140L63 151H106Q128 129 96 105Z"/>
+<path fill="#fff1d2" d="M49 66L36 100L44 97L43 113L64 84Z"/>
+<path d="M40 118L50 135L49 151H30Q29 145 38 144ZM62 117L70 148L80 152H55Z"/>
+<path fill="#ff8124" d="M13 57L33 42L30 9L55 27L79 4L77 41L91 61L72 58L78 69L48 79L23 68Z"/>
+<path d="M30 9L47 22L32 30ZM79 4L77 31L65 18Z"/>
+<path fill="#fff1d2" d="M13 57Q45 57 57 48L52 57L73 56L48 79L23 68Z"/><path d="M12 56L22 56L17 63ZM34 44L45 42L39 48Z"/>
+</g></g></svg>
+<a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24"><span id="actionText">Let’s work!</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 </section>
 <form class="web-search" role="search" aria-label="Поиск в Яндексе" action="https://yandex.ru/search/" method="get" target="_blank" rel="noopener noreferrer" accept-charset="UTF-8">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>
@@ -234,7 +337,7 @@ dialog strong{font-size:20px}
     </div>
   </template>
 <script>
-const groups=[
+const workGroups=[
   {title:"Порталы", items:[
     ["ENT portal","https://ent24.bitrix24.ru/","office",0],
     ["BOX portal","https://mihnevich-online.ru/","box",1],
@@ -268,9 +371,50 @@ const groups=[
     ["Академия Битрикс","https://academy.1c-bitrix.ru/","cap",5]
   ]}
 ];
-const data=groups.flatMap(group=>group.items);
+const homeGroups=[
+  {title:"Каждый день", items:[
+    ["Яндекс Почта","https://mail.yandex.ru/","mail",3],
+    ["Календарь","https://calendar.yandex.ru/","calendar",0],
+    ["Погода","https://yandex.ru/pogoda/","sun",3],
+    ["Яндекс Карты","https://yandex.ru/maps/","map",2],
+    ["Яндекс Диск","https://disk.yandex.ru/","box",0],
+    ["Переводчик","https://translate.yandex.ru/","book",1]
+  ]},
+  {title:"Отдых", items:[
+    ["Кинопоиск","https://www.kinopoisk.ru/","play",3],
+    ["Яндекс Музыка","https://music.yandex.ru/","wave",4],
+    ["YouTube","https://www.youtube.com/","play",4],
+    ["Яндекс Афиша","https://afisha.yandex.ru/","ticket",1],
+    ["Steam","https://store.steampowered.com/","pad",0],
+    ["Twitch","https://www.twitch.tv/","chat",1]
+  ]},
+  {title:"Покупки", items:[
+    ["Яндекс Маркет","https://market.yandex.ru/","bag",3],
+    ["Ozon","https://www.ozon.ru/","box",0],
+    ["Wildberries","https://www.wildberries.ru/","bag",4],
+    ["Авито","https://www.avito.ru/","chat",2],
+    ["DNS","https://www.dns-shop.ru/","ip",3],
+    ["М.Видео","https://www.mvideo.ru/","ip",4]
+  ]},
+  {title:"Почитать", items:[
+    ["Хабр","https://habr.com/ru/","code",5],
+    ["Литрес","https://www.litres.ru/","book",3],
+    ["Википедия","https://ru.wikipedia.org/","web",0],
+    ["Пикабу","https://pikabu.ru/","chat",2],
+    ["DTF","https://dtf.ru/","pad",1],
+    ["Лайфхакер","https://lifehacker.ru/","spark",4]
+  ]}
+];
+const profiles={
+  work:{groups:workGroups,key:'pins',label:'Let’s work!',url:'https://bitrix24.team/',title:'Открыть основной портал Битрикс24'},
+  home:{groups:homeGroups,key:'homePins',label:'Let’s relax!',url:'https://www.kinopoisk.ru/',title:'Открыть Кинопоиск'}
+};
 const $=s=>document.querySelector(s);
 const paths={
+calendar:'M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21M7 14H9M14 14H16M7 17H9',
+map:'M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22',
+bag:'M4 8H20L21 21H3ZM8 10V6A4 4 0 0 1 16 6V10',
+pad:'M7 6H17Q21 6 22 17Q22 21 17 16H7Q2 21 2 17Q3 6 7 6ZM6 11H10M8 9V13M15 12H15.2M18 10H18.2',
 pin:'M6 3H18V5L16 6V12L20 15V16H4V15L8 12V6L6 5ZM12 16V22',
 moon:'M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z',
 sun:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1V3M1 12H3M12 21V23M21 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',
@@ -300,8 +444,29 @@ const colors=['#1971df #e7f2ff','#8151ce #f1eaff','#008775 #dff7f0','#cf5717 #ff
 const dialog=$('dialog'),popup=$('#addresses'),ip=$('#ip'),theme=$('#theme');
 function read(k,d){try{return JSON.parse(localStorage.getItem('bl.'+k))??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('bl.'+k,JSON.stringify(v))}catch{}}
-const savedPins=read('pins',[]);
-const pins=new Set(Array.isArray(savedPins)?savedPins:[]);
+let groups,data,pins,pinKey;
+function selectProfile(name){
+  const profile=profiles[name];
+  groups=profile.groups;
+  data=groups.flatMap(group=>group.items);
+  pinKey=profile.key;
+  pins=profile.pins;
+  document.body.classList.toggle('home',name==='home');
+  $('#workMode').setAttribute('aria-pressed',name==='work');
+  $('#homeMode').setAttribute('aria-pressed',name==='home');
+  $('.portal').href=profile.url;
+  $('.portal').title=profile.title;
+  $('#actionText').textContent=profile.label;
+  show(false);
+  render();
+  save('profile',name);
+}
+for(const profile of Object.values(profiles)){
+  const saved=read(profile.key,[]);
+  profile.pins=new Set(Array.isArray(saved)?saved:[]);
+}
+$('#workMode').onclick=()=>selectProfile('work');
+$('#homeMode').onclick=()=>selectProfile('home');
 ip.insertAdjacentHTML('afterbegin',icon('ip'));
 function mode(d){
   document.body.classList.toggle('dark',d);
@@ -347,7 +512,7 @@ document.addEventListener('click',e=>{
     const i=Number(b.dataset.n),url=data[i][1];
     if(pins.has(url))pins.delete(url);
     else pins.add(url);
-    save('pins',[...pins]);
+    save(pinKey,[...pins]);
     render();
     $('.pin[data-n="'+i+'"]')?.focus({preventScroll:true});
     return;
@@ -363,7 +528,7 @@ document.addEventListener('click',e=>{
 });
 $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-render();
+selectProfile(read('profile','work')==='home'?'home':'work');
 </script>
 </body>
 </html>
