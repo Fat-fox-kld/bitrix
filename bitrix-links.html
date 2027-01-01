@@ -372,37 +372,62 @@ const workGroups=[
   ]}
 ];
 const homeGroups=[
-  {title:"Каждый день", items:[
-    ["Яндекс Почта","https://mail.yandex.ru/","mail",3],
-    ["Календарь","https://calendar.yandex.ru/","calendar",0],
-    ["Погода","https://yandex.ru/pogoda/","sun",3],
+  {title:"Почта и новости", items:[
+    ["Mail.ru","https://www.mail.ru/","mail",0],
+    ["Google Почта","https://mail.google.com/mail/u/0/","mail",4],
+    ["Telegram","https://web.telegram.org/","chat",5],
+    ["VK","https://www.vk.ru/","users",0],
+    ["Клопс","https://klops.ru/","news",3],
+    ["Новый Калининград","https://www.newkaliningrad.ru/","news",2]
+  ]},
+  {title:"На каждый день", items:[
+    ["Яндекс Погода","https://yandex.ru/pogoda/","sun",3],
     ["Яндекс Карты","https://yandex.ru/maps/","map",2],
     ["Яндекс Диск","https://disk.yandex.ru/","box",0],
-    ["Переводчик","https://translate.yandex.ru/","book",1]
+    ["Госуслуги","https://www.gosuslugi.ru/","office",5],
+    ["Налоги","https://www.nalog.gov.ru/rn39/","book",1]
   ]},
-  {title:"Отдых", items:[
-    ["Кинопоиск","https://www.kinopoisk.ru/","play",3],
-    ["Яндекс Музыка","https://music.yandex.ru/","wave",4],
+  {title:"Досуг и поездки", items:[
     ["YouTube","https://www.youtube.com/","play",4],
-    ["Яндекс Афиша","https://afisha.yandex.ru/","ticket",1],
-    ["Steam","https://store.steampowered.com/","pad",0],
-    ["Twitch","https://www.twitch.tv/","chat",1]
+    ["Яндекс Афиша","https://afisha.yandex.ru/kaliningrad","ticket",1],
+    ["Аэрофлот","https://www.aeroflot.ru/","plane",0],
+    ["Яндекс Путешествия","https://travel.yandex.ru/","map",3]
   ]},
-  {title:"Покупки", items:[
-    ["Яндекс Маркет","https://market.yandex.ru/","bag",3],
+  {title:"AI и разработка", items:[
+    ["GitHub","https://github.com/","code",5],
+    ["BOX portal","https://mihnevich-online.ru/","box",1],
+    ["DeepSeek","https://chat.deepseek.com/","chat",0],
+    ["ChatGPT","https://chatgpt.com/","spark",2],
+    ["AI Speech","https://aistudio.yandex.ru/platform/link/speechkit/playground?tab=text-to-speech","wave",4]
+  ]},
+  {title:"Сеть и хостинг", items:[
+    ["Роутер Keenetic","@router","wifi",0],
+    ["Xray VPN","@vpn","shield",2],
+    ["VPS VPN","https://62yun.ru/","server",1],
+    ["Хостинг Reg.ru","https://reg.ru/","web",5]
+  ]},
+  {title:"NAS и файлы", items:[
+    ["NAS Synology","@nas","server",0],
+    ["File Station","@file","folder",3],
+    ["Photo Station","@photo","photo",4],
+    ["Drive Station","@drive","box",2]
+  ]},
+  {title:"Магазины", items:[
     ["Ozon","https://www.ozon.ru/","box",0],
-    ["Wildberries","https://www.wildberries.ru/","bag",4],
-    ["Авито","https://www.avito.ru/","chat",2],
+    ["Avito","https://www.avito.ru/","chat",2],
     ["DNS","https://www.dns-shop.ru/","ip",3],
-    ["М.Видео","https://www.mvideo.ru/","ip",4]
+    ["М.Видео","https://www.mvideo.ru/","ip",4],
+    ["Сохо","https://www.coxo.ru/","bag",1],
+    ["Балтламинат","https://baltlaminat.ru/","bag",5]
   ]},
-  {title:"Почитать", items:[
-    ["Хабр","https://habr.com/ru/","code",5],
-    ["Литрес","https://www.litres.ru/","book",3],
-    ["Википедия","https://ru.wikipedia.org/","web",0],
-    ["Пикабу","https://pikabu.ru/","chat",2],
-    ["DTF","https://dtf.ru/","pad",1],
-    ["Лайфхакер","https://lifehacker.ru/","spark",4]
+  {title:"Стройка и ремонт", items:[
+    ["Бауцентр","https://baucenter.ru/","shop",3],
+    ["Лемана Про","https://kaliningrad.lemanapro.ru/","shop",2],
+    ["Строитель","https://tdstroitel.ru/","tools",0],
+    ["Мегаполис","https://www.megapolys.com/","office",1],
+    ["Электроцентр","https://stv39.ru/","bolt",3],
+    ["Контуртерм","https://www.konturterm.ru/","pulse",4],
+    ["Теплосервис","https://teploservis39.ru/","sun",3]
   ]}
 ];
 const profiles={
@@ -411,6 +436,16 @@ const profiles={
 };
 const $=s=>document.querySelector(s);
 const paths={
+news:'M4 3H20V21H4ZM8 7H16M8 11H16M8 15H12',
+plane:'M2 14L10 10V4Q12 0 14 4V10L22 14V16L14 14V19L17 21V22L12 21L7 22V21L10 19V14L2 16Z',
+wifi:'M2 8Q12 -1 22 8M5 12Q12 6 19 12M8 16Q12 12 16 16M12 20H12.2',
+shield:'M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6ZM8 12L11 15L16 9',
+server:'M3 3H21V10H3ZM3 14H21V21H3ZM6 6.5H8M6 17.5H8',
+photo:'M3 4H21V20H3ZM3 17L10 10L15 15L18 12L21 15M16 8H16.3',
+folder:'M2 5H10L12 8H22V20H2ZM2 10H22',
+shop:'M3 11V21H21V11M2 10L5 3H19L22 10Q19 14 16 10Q12 14 8 10Q5 14 2 10ZM9 21V15H15V21',
+tools:'M14 4Q17 2 20 3L16 7L17 10L20 11L22 8Q23 16 14 15L7 22L2 17L10 10Q9 6 14 4Z',
+bolt:'M14 2L4 14H11L10 22L20 9H13Z',
 calendar:'M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21M7 14H9M14 14H16M7 17H9',
 map:'M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22',
 bag:'M4 8H20L21 21H3ZM8 10V6A4 4 0 0 1 16 6V10',
@@ -487,10 +522,23 @@ for(const addr of ['92.50.195.50','83.219.151.30']){
     catch{prompt('Скопируйте IP-адрес',addr)}
   }
 }
+const personalLinks={};
+function localAddress(key){
+  return personalLinks[key] || (location.protocol==='file:' ? read('address.'+key,'') : '');
+}
+function safeAddress(value){
+  try{
+    const url=new URL(value);
+    if(url.protocol==='https:' && !url.username && !url.password) return url.href;
+  }catch{}
+  return '';
+}
 function row(i){
   const [name,url,key,color]=data[i], [c,t]=colors[color].split(' ');
   const title=pins.has(url)?'Открепить':'Закрепить в начале списка';
-  return '<div class="row"><a href="'+url+'" data-id="'+i+'" target="_blank" rel="noopener noreferrer"><i style="--c:'+c+';--t:'+t+'">'+icon(key)+'</i>'+name+'</a><button class="pin" data-n="'+i+'" title="'+title+'" aria-label="'+title+' — '+name+'" aria-pressed="'+pins.has(url)+'">'+icon('pin')+'</button></div>'
+  const address=url.startsWith('@')?safeAddress(localAddress(url)):url;
+  const href=address?address.replaceAll('&','&amp;').replaceAll('"','&quot;'):'#configure';
+  return '<div class="row"><a href="'+href+'" data-id="'+i+'" target="_blank" rel="noopener noreferrer"><i style="--c:'+c+';--t:'+t+'">'+icon(key)+'</i>'+name+(address?'':' <span aria-label="Настроить адрес">⚙</span>')+'</a><button class="pin" data-n="'+i+'" title="'+title+'" aria-label="'+title+' — '+name+'" aria-pressed="'+pins.has(url)+'">'+icon('pin')+'</button></div>'
 }
 function render(){
   const rank=new Map([...pins].map((url,index)=>[url,index]));
@@ -520,6 +568,22 @@ document.addEventListener('click',e=>{
   let a=e.target.closest('a[data-id]');
   if(!a)return;
   let i=+a.dataset.id;
+  const [name,key]=data[i];
+  if(key.startsWith('@') && a.getAttribute('href')==='#configure'){
+    e.preventDefault();
+    if(location.protocol!=='file:'){
+      alert('Для настройки личных ссылок скачайте HTML-файл и откройте его локально.');
+      return;
+    }
+    const value=prompt(name+' — введите HTTPS-адрес. Он сохранится в этом браузере для локального файла.');
+    if(!value)return;
+    const address=safeAddress(value.trim());
+    if(!address){alert('Нужен адрес с https:// без логина и пароля.');return}
+    save('address.'+key,address);
+    if(!localAddress(key))alert('Браузер не разрешил сохранить адрес.');
+    render();
+    return;
+  }
   if(data[i][1]==='learning.html'){
     e.preventDefault();
     $('#doc').replaceChildren($('#courses').content.cloneNode(true));
