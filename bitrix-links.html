@@ -29,7 +29,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .hero strong span{color:#c44815}
 .hero .box{height:38px;color:var(--ink)}
 .hero .box:hover{color:var(--accent)}
-.portal{margin-top:77px;width:min(310px,100%);min-height:64px;justify-content:space-between;padding:0 24px;border-radius:16px;background:#16393c;color:white;text-decoration:none;font-size:21px;font-weight:650;letter-spacing:-.4px;box-shadow:0 5px 12px #16393c22}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0}
+.portal{min-height:62px;justify-content:space-between;padding:0 24px;border-radius:18px;background:#16393c;color:white;text-decoration:none;font-size:21px;font-weight:650;letter-spacing:-.4px;box-shadow:0 5px 12px #16393c22}
 .portal svg{width:26px;height:26px;color:#ffb36b}
 .portal:hover,.portal:focus-visible{background:#245657;color:white}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -49,12 +50,29 @@ i{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius
 .pin:hover,.pin:focus-visible,.pin[aria-pressed=true]{color:var(--accent)}
 .pin[aria-pressed=true] svg{fill:currentColor}
 #links{margin:0 0 32px;align-items:start}
-.web-search{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--muted)}
+.web-search{grid-column:span 3;min-width:0;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--muted)}
 .web-search:focus-within{outline:2px solid var(--accent);outline-offset:1px}
 .web-search input{flex:1;min-width:0;height:44px;background:transparent;color:var(--ink);font:inherit;font-size:16px;border:0;outline:none;padding:0}
 .web-search input::placeholder{color:var(--muted);opacity:1}
 .web-search button{height:44px;padding:0 28px;border-radius:12px;background:#ffcc00;color:#19232c;font-size:15px}
 .web-search button:hover{background:#ffdb4d;color:#19232c}
+@media(max-width:1150px){
+  .actions{grid-template-columns:clamp(196px,27%,275px) minmax(0,1fr)}
+  .web-search{grid-column:auto}
+  .portal{font-size:19px;padding:0 18px}
+}
+@media(max-width:760px){
+  .actions{gap:12px;margin:14px 0;grid-template-columns:165px minmax(0,1fr)}
+  .portal{font-size:17px;padding:0 14px}
+  .portal svg{width:21px}
+  .web-search{padding-left:12px;gap:6px}
+  .web-search button{padding:0 14px}
+}
+@media(max-width:540px){
+  .actions{grid-template-columns:minmax(0,1fr);gap:10px}
+  .portal{min-height:50px;padding:0 18px;border-radius:14px}
+  .web-search{padding-block:5px;border-radius:14px}
+}
 @media(max-width:480px){
   .web-search{padding-left:12px;gap:6px}
   .web-search button{padding:0 14px}
@@ -77,7 +95,6 @@ dialog strong{font-size:20px}
   .hero strong{font-size:21px}
   .hero .box{font-size:13px;padding:0 10px}
   .scene{height:200px;right:-30px}
-  .portal{margin-top:85px;min-height:54px;width:min(245px,54%);font-size:18px;padding:0 16px}
   .grid{gap:12px}
 }
 @media(max-width:620px){
@@ -87,8 +104,6 @@ dialog strong{font-size:20px}
   #ip svg{display:none}
   .scene{height:180px;right:-36px}
   .hero strong{font-size:18px}
-  .portal{font-size:16px;padding:0 12px;gap:4px;width:min(210px,calc(100% - 155px))}
-  .portal svg{width:20px}
 }
 @media(max-width:390px){
   .hero{padding-inline:10px}
@@ -97,7 +112,6 @@ dialog strong{font-size:20px}
   .hero strong{font-size:16px}
   .hero .box{padding:0 7px;font-size:12px}
   #theme{width:35px}
-  .portal{width:calc(100% - 133px);font-size:15px;padding:0 9px}
 }
 .switcher{display:flex;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--muted);gap:2px}
 .switcher button{height:30px;border-radius:9px;padding:0 12px;gap:6px}
@@ -119,11 +133,9 @@ dialog strong{font-size:20px}
   .switcher button{height:29px;font-size:13px}
   .crescent{transform:translate(150px,-14px)}
   .home .evening{height:150px;right:-30px}
-  .home .portal{width:min(210px,calc(100% - 166px))}
 }
 @media(max-width:390px){
   .home .evening{height:130px;right:-33px}
-  .home .portal{width:calc(100% - 127px)}
 }
 .hero[data-season="winter"]{background:linear-gradient(#d4e9fa,#fff5e3);--tone1:#ffd394;--tone2:#c3d8ed;--tone3:#a1bbd5;--tone4:#779dbf;--tone5:#426589;--tone6:#b0d8ef;--tone7:#f6fcff;--tone8:#e0f0fb;--tone9:#203e56;--tone10:#305672;--tone11:#527695;--tone12:#dcecf9}
 .home .hero[data-season="winter"]{background:linear-gradient(#11203d,#495b8a 54%,#c2d4eb);--tone0:#8d91b9;--tone1:#6c78a7;--tone2:#445a8a;--tone3:#293b68;--tone4:#728dbc;--tone5:#c9dbf8;--tone6:#8598c3;--tone7:#102140;--tone8:#1b3050;--tone9:#263f62;--tone10:#859ac4}
@@ -136,10 +148,14 @@ dialog strong{font-size:20px}
 .hero:not([data-season="winter"]) .winter-art,
 .hero:not([data-season="spring"]) .spring-art,
 .hero:not([data-season="autumn"]) .autumn-art{display:none}
-.stamp{display:flex;align-items:center;gap:14px;position:absolute;top:69px;left:3.5%;pointer-events:none}
-#clock{font-size:37px;line-height:1.2;font-weight:650;letter-spacing:-1.6px;font-variant-numeric:tabular-nums}
-#today{display:flex;flex-direction:column;font-size:15px;line-height:1.3;font-weight:600}
-#weekday{font-size:13px;font-weight:500;opacity:.86}
+.stamp{position:absolute;top:50%;left:3.5%;transform:translateY(-32%);display:flex;flex-direction:column;align-items:flex-start;gap:9px;pointer-events:none}
+#clock{font-size:clamp(62px,5.6vw,80px);line-height:1;font-weight:600;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#today{display:flex;align-items:baseline;font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-.2px;padding-left:3px}
+#weekday::after{content:", ";white-space:pre}
+@media(max-width:1000px){
+  .scene{mask-image:linear-gradient(to right,transparent max(0px,1270px - 93vw),black max(1px,1390px - 93vw))}
+  #today{font-size:16px}
+}
 .home .stamp{text-shadow:0 1px 5px #14233766}
 @media(max-width:900px){
   .hero strong{font-size:20px}
@@ -149,16 +165,19 @@ dialog strong{font-size:20px}
   .switcher button{padding-inline:8px}
 }
 @media(max-width:760px){
-  .stamp{left:15px;top:72px}
-  #clock{font-size:31px}
+  .stamp{left:18px}
+  #clock{font-size:56px}
+  .scene{mask-image:linear-gradient(to right,transparent calc(1010px - 93vw),black calc(1130px - 93vw))}
   .hero strong{font-size:18px}
 }
 @media(max-width:620px){
   .hero strong{margin-right:auto}
-  .stamp{top:105px;gap:8px}
-  #clock{font-size:23px;letter-spacing:-.7px}
-  #today{font-size:13px}
-  #weekday{display:none}
+  .stamp{left:15px;top:115px;transform:none;gap:7px}
+  #clock{font-size:clamp(40px,11vw,54px)}
+  #today{font-size:14px;flex-direction:column;padding-left:2px}
+  #weekday::after{content:none}
+  .scene{mask-image:linear-gradient(to right,transparent calc(100% - 93vw + 90px),black calc(100% - 93vw + 136px))}
+  .home .evening{mask-image:linear-gradient(to right,transparent calc(100% - 93vw + 68px),black calc(100% - 93vw + 117px))}
   .home .crescent{transform:translate(165px,-18px)}
   .switcher svg{display:block}
 }
@@ -348,13 +367,15 @@ dialog strong{font-size:20px}
 </g>
 </g></g></svg>
 <div class="stamp"><time id="clock"></time><time id="today"><span id="weekday"></span><span id="dateText"></span></time></div>
-<a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24"><span id="actionText">Let’s work!</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 </section>
+<div class="actions">
+<a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24"><span id="actionText">Let’s work!</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 <form class="web-search" role="search" aria-label="Поиск в Яндексе" action="https://yandex.ru/search/" method="get" target="_blank" rel="noopener noreferrer" accept-charset="UTF-8">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>
   <input type="search" name="text" placeholder="Поиск в Яндексе" aria-label="Поиск в Яндексе" enterkeyhint="search" required pattern=".*\S.*" title="Введите поисковый запрос">
   <button type="submit">Найти</button>
 </form>
+</div>
 <div class="grid" id="links"></div>
 </main>
 <dialog><header><strong></strong><button class="box close" aria-label="Закрыть">×</button></header><div id="doc"></div></dialog>
