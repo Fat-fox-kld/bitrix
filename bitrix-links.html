@@ -132,6 +132,7 @@ dialog strong{font-size:20px}
 .hero[data-season="autumn"]{background:linear-gradient(#ffdfbc,#ffefd4);--tone1:#ff9c46;--tone2:#f5ac6d;--tone3:#df7146;--tone4:#b95935;--tone5:#93423a;--tone6:#ffd484;--tone7:#ffffca;--tone8:#8c3629;--tone9:#652c31;--tone10:#a44223;--tone11:#d86220;--tone12:#522a31}
 .home .hero[data-season="autumn"]{background:linear-gradient(#261932,#7e435d 54%,#ffac64);--tone0:#bd7060;--tone1:#9b4e56;--tone2:#773846;--tone3:#4d324c;--tone4:#c2765b;--tone5:#ffc888;--tone6:#552a38;--tone7:#351d32;--tone8:#592939;--tone9:#863a33;--tone10:#281b31}
 
+.hero:not([data-holiday="true"]) .holiday-hat,
 .hero:not([data-season="winter"]) .winter-art,
 .hero:not([data-season="spring"]) .spring-art,
 .hero:not([data-season="autumn"]) .autumn-art{display:none}
@@ -258,6 +259,16 @@ dialog strong{font-size:20px}
 <path fill="#ff8124" d="M13 57L33 42L30 9L55 27L79 4L77 41L91 61L72 58L78 69L48 79L23 68Z"/>
 <path d="M30 9L47 22L32 30ZM79 4L77 31L65 18Z"/>
 <path fill="#fff1d2" d="M13 57Q45 57 57 48L52 57L73 56L48 79L23 68Z"/><path d="M12 56L22 56L17 63ZM34 44L45 42L39 48Z"/>
+<g class="holiday-hat">
+  <path fill="#ad2336" d="M56 9Q85 -10 102 28L91 31L74 17L76 32L43 25Z"/>
+  <path fill="#ed3340" d="M31 24Q39 2 65 1Q92 -2 100 23Q87 12 77 13Q75 22 80 32Z"/>
+  <path fill="#ff6554" d="M36 21Q46 3 65 4Q51 7 46 21Z"/>
+  <path fill="#bc1d32" d="M63 27Q74 23 77 13L82 31Z"/>
+  <path fill="#e1dfec" d="M31 20Q53 18 82 29Q89 33 83 42Q80 45 74 42Q55 34 31 34Q22 32 25 25Z"/>
+  <path fill="#fffaf0" d="M26 30Q21 23 29 20Q33 17 42 19Q50 17 58 21Q67 20 73 25Q85 25 85 34Q84 41 78 39Q52 30 26 30Z"/>
+  <path fill="#fffaf0" d="M93 22Q95 16 101 19Q109 18 109 26Q113 33 105 36Q99 41 94 35Q86 34 90 27Q88 23 93 22Z"/>
+  <path fill="#e1dfec" d="M91 32Q102 37 109 27Q112 34 105 36Q98 41 94 35Z"/>
+</g>
 </g></g></svg>
 <svg class="scene evening" viewBox="0 0 1050 248" aria-hidden="true">
 <defs><linearGradient id="duskFade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".54" stop-color="#fff"/></linearGradient><mask id="duskHaze"><rect width="1050" height="248" fill="url(#duskFade)"/></mask>
@@ -338,6 +349,16 @@ dialog strong{font-size:20px}
 <path fill="#ff8124" d="M13 57L33 42L30 9L55 27L79 4L77 41L91 61L72 58L78 69L48 79L23 68Z"/>
 <path d="M30 9L47 22L32 30ZM79 4L77 31L65 18Z"/>
 <path fill="#fff1d2" d="M13 57Q45 57 57 48L52 57L73 56L48 79L23 68Z"/><path d="M12 56L22 56L17 63ZM34 44L45 42L39 48Z"/>
+<g class="holiday-hat">
+  <path fill="#ad2336" d="M56 9Q85 -10 102 28L91 31L74 17L76 32L43 25Z"/>
+  <path fill="#ed3340" d="M31 24Q39 2 65 1Q92 -2 100 23Q87 12 77 13Q75 22 80 32Z"/>
+  <path fill="#ff6554" d="M36 21Q46 3 65 4Q51 7 46 21Z"/>
+  <path fill="#bc1d32" d="M63 27Q74 23 77 13L82 31Z"/>
+  <path fill="#e1dfec" d="M31 20Q53 18 82 29Q89 33 83 42Q80 45 74 42Q55 34 31 34Q22 32 25 25Z"/>
+  <path fill="#fffaf0" d="M26 30Q21 23 29 20Q33 17 42 19Q50 17 58 21Q67 20 73 25Q85 25 85 34Q84 41 78 39Q52 30 26 30Z"/>
+  <path fill="#fffaf0" d="M93 22Q95 16 101 19Q109 18 109 26Q113 33 105 36Q99 41 94 35Q86 34 90 27Q88 23 93 22Z"/>
+  <path fill="#e1dfec" d="M91 32Q102 37 109 27Q112 34 105 36Q98 41 94 35Z"/>
+</g>
 </g></g></svg>
 <div class="stamp"><time id="clock"></time><time id="today"><span id="weekday"></span><span id="dateText"></span></time></div>
 <a class="portal" href="https://bitrix24.team/" target="_blank" rel="noopener noreferrer" title="Открыть основной портал Битрикс24"><span id="actionText">Let’s work!</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
@@ -675,10 +696,15 @@ const two=n=>String(n).padStart(2,'0');
 function calendarSeason(month){
   return ['winter','spring','summer','autumn'][Math.floor(((month+1)%12)/3)];
 }
+function isHoliday(date){
+  const month=date.getMonth(), day=date.getDate();
+  return (month===11 && day>=25) || (month===0 && day<=7);
+}
 let override=null;
 function refreshBanner(now=new Date()){
   const current=calendarSeason(now.getMonth());
   $('.hero').dataset.season=override||current;
+  $('.hero').dataset.holiday=String(isHoliday(now));
   $('#automatic').textContent='Авто · '+seasonNames[current];
   const time=two(now.getHours())+':'+two(now.getMinutes());
   $('#clock').textContent=time;
