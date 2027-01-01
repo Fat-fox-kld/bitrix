@@ -136,17 +136,13 @@ dialog strong{font-size:20px}
 .hero:not([data-season="winter"]) .winter-art,
 .hero:not([data-season="spring"]) .spring-art,
 .hero:not([data-season="autumn"]) .autumn-art{display:none}
-#season{height:36px;border:1px solid #20304422;border-radius:11px;background:#ffffffb8;color:#20303f;padding:0 6px;font:600 13px system-ui;cursor:pointer;margin-right:auto}
-.home #season{background:#242843cc;color:#fff;border-color:#ffffff38}
-#season option{background:var(--card);color:var(--ink)}
-.hero strong{margin-right:6px}
 .stamp{display:flex;align-items:center;gap:14px;position:absolute;top:69px;left:3.5%;pointer-events:none}
 #clock{font-size:37px;line-height:1.2;font-weight:650;letter-spacing:-1.6px;font-variant-numeric:tabular-nums}
 #today{display:flex;flex-direction:column;font-size:15px;line-height:1.3;font-weight:600}
 #weekday{font-size:13px;font-weight:500;opacity:.86}
 .home .stamp{text-shadow:0 1px 5px #14233766}
 @media(max-width:900px){
-  .hero strong{font-size:20px;margin-right:0}
+  .hero strong{font-size:20px}
   .hero header{gap:6px}
   .hero .box{padding-inline:9px}
   .switcher svg,#ip svg{display:none}
@@ -155,12 +151,10 @@ dialog strong{font-size:20px}
 @media(max-width:760px){
   .stamp{left:15px;top:72px}
   #clock{font-size:31px}
-  #season{font-size:12px;padding:0 3px}
   .hero strong{font-size:18px}
 }
 @media(max-width:620px){
   .hero strong{margin-right:auto}
-  #season{position:absolute;right:0;top:50px;margin:0;height:37px}
   .stamp{top:105px;gap:8px}
   #clock{font-size:23px;letter-spacing:-.7px}
   #today{font-size:13px}
@@ -183,13 +177,6 @@ dialog strong{font-size:20px}
 <header>
 <svg viewBox="0 0 42 42" style="height:38px;width:36px;stroke:none" aria-hidden="true"><path fill="#fa7024" d="M1 2L15 10Q21 8 27 10L41 2L39 26L21 40L3 26Z"/><path fill="#ff9942" d="M1 2L19 19L21 40L3 26Z"/><path fill="white" d="M3 26Q13 23 21 34Q29 23 39 26L21 40Z"/><path fill="#23303a" d="M17 34H25L21 40Z M9 19L16 22L15 25L10 23Z M33 19L26 22L27 25L32 23Z"/></svg>
 <strong>Bitrix <span>Links</span></strong>
-<select id="season" aria-label="Время года на баннере" title="Время года на баннере" autocomplete="off">
-  <option value="auto" id="automatic">Авто</option>
-  <option value="winter">Зима</option>
-  <option value="spring">Весна</option>
-  <option value="summer">Лето</option>
-  <option value="autumn">Осень</option>
-</select>
 <button class="box" id="ip" aria-expanded="false">IP-адреса</button>
 <div class="switcher" role="group" aria-label="Режим страницы">
   <button id="workMode" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4Q8 3 9 3H15Q16 3 16 4V7M2 12Q12 16 22 12M12 12V16"/></svg>Работа</button>
@@ -688,8 +675,6 @@ $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 selectProfile(read('profile','work')==='home'?'home':'work');
 
-const seasonSelect=$('#season');
-const seasonNames={winter:'Зима',spring:'Весна',summer:'Лето',autumn:'Осень'};
 const dateFormat=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'});
 const dayFormat=new Intl.DateTimeFormat('ru-RU',{weekday:'long'});
 const two=n=>String(n).padStart(2,'0');
@@ -700,12 +685,10 @@ function isHoliday(date){
   const month=date.getMonth(), day=date.getDate();
   return (month===11 && day>=25) || (month===0 && day<=7);
 }
-let override=null;
 function refreshBanner(now=new Date()){
   const current=calendarSeason(now.getMonth());
-  $('.hero').dataset.season=override||current;
+  $('.hero').dataset.season=current;
   $('.hero').dataset.holiday=String(isHoliday(now));
-  $('#automatic').textContent='Авто · '+seasonNames[current];
   const time=two(now.getHours())+':'+two(now.getMinutes());
   $('#clock').textContent=time;
   $('#clock').dateTime=time;
@@ -714,26 +697,17 @@ function refreshBanner(now=new Date()){
   $('#weekday').textContent=day[0].toUpperCase()+day.slice(1);
   $('#dateText').textContent=dateFormat.format(now);
 }
-seasonSelect.onchange=()=>{
-  override=seasonSelect.value==='auto'?null:seasonSelect.value;
-  refreshBanner();
-};
 let timer;
 function scheduleClock(){
   clearTimeout(timer);
   refreshBanner();
   timer=setTimeout(scheduleClock,60020-Date.now()%60000);
 }
-function startBanner(){
-  override=null;
-  seasonSelect.value='auto';
-  scheduleClock();
-}
-window.addEventListener('pageshow',startBanner);
+window.addEventListener('pageshow',scheduleClock);
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden)scheduleClock();
 });
-startBanner();
+scheduleClock();
 </script>
 </body>
 </html>
